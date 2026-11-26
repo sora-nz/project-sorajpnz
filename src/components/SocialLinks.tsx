@@ -1,4 +1,6 @@
-import { socialLinks } from '../lib/content';
+import { links, socialLinks } from '../lib/content';
+
+const linkedIn = { id: 'linkedin', label: 'LinkedIn', href: links.linkedin, icon: 'ri-linkedin-box-line', tone: 'linkedin' };
 
 type SocialLinksProps = {
   compact?: boolean;
@@ -7,9 +9,9 @@ type SocialLinksProps = {
 };
 
 export function SocialLinks({ compact = false, dark = false, placement = 'header' }: SocialLinksProps) {
-  const items = socialLinks.filter((item) =>
-    placement === 'header' ? item.href && item.showInHeader : item.href && item.showInFooter
-  );
+  const items = placement === 'header'
+    ? socialLinks.filter((item) => item.href && item.showInHeader)
+    : [...socialLinks.filter((item) => item.href && item.showInFooter), linkedIn];
 
   return (
     <div className={compact ? 'social compact' : 'social'}>
@@ -22,7 +24,7 @@ export function SocialLinks({ compact = false, dark = false, placement = 'header
           aria-label={item.label}
           className={`social-link ${item.tone} ${dark ? 'dark' : ''}`}
         >
-          <i className={item.icon} />
+          <i className={item.icon} aria-hidden="true" />
         </a>
       ))}
     </div>

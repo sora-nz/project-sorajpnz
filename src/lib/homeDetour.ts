@@ -38,14 +38,6 @@ export function buildHomeDetourItems(locale: Locale, videos: readonly HomeVideo[
       description: isJapanese ? '公的な家賃・食品価格・為替データをまとめたダッシュボードです。' : 'A dashboard connecting public rent, food-price and exchange-rate data.',
       href: `${base}/projects/nz-japan-relocation`,
       image: assets.dashboard
-    },
-    {
-      id: 'project:rent-radar',
-      kind: 'project',
-      title: copy.rentRadarTitle,
-      description: copy.rentRadarDescription,
-      href: `${base}/projects/rent-radar`,
-      image: assets.rentRadar
     }
   ];
 

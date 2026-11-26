@@ -4,10 +4,12 @@ import { SocialLinks } from './SocialLinks';
 
 type FooterProps = {
   locale: Locale;
+  showScene?: boolean;
 };
 
-export function Footer({ locale }: FooterProps) {
+export function Footer({ locale, showScene = false }: FooterProps) {
   const t = common[locale];
+  const topLabel = locale === 'ja' ? 'ページの先頭へ' : 'Back to top';
   const nav = [
     { label: t.home, href: localize(locale) },
     { label: t.blog, href: localize(locale, '/blog') },
@@ -23,13 +25,19 @@ export function Footer({ locale }: FooterProps) {
   ];
 
   return (
-    <footer className="site-footer">
-      <div className="section-inner footer-grid">
+    <footer className="site-footer editorial-footer">
+      {showScene && (
+        <div className="footer-scene" aria-hidden="true">
+          <img src="/assets/home/v0/coast-poster.webp" alt="" width="1920" height="1084" loading="lazy" decoding="async" />
+          <span>SORAJPNZ</span>
+        </div>
+      )}
+      <div className="editorial-footer-inner editorial-footer-grid">
         <div>
-          <div className="footer-brand">
-            <img className="footer-mark" src={assets.logoMark} alt="" loading="lazy" decoding="async" />
+          <a className="editorial-footer-brand" href={localize(locale)}>
+            <img src={assets.logoMark} alt="" width="32" height="32" loading="lazy" decoding="async" />
             <span>{t.name}</span>
-          </div>
+          </a>
           <p>{t.siteTagline}</p>
         </div>
         <div>
@@ -51,17 +59,20 @@ export function Footer({ locale }: FooterProps) {
               </a>
             ))}
           </nav>
-          <a className="privacy-contact" href={links.privacyEmail}>
+          <a className="editorial-footer-privacy" href={links.privacyEmail}>
             {t.footerPrivacyOfficer}
           </a>
         </div>
         <div>
           <h2>{t.connect}</h2>
-          <SocialLinks dark placement="footer" />
+          <SocialLinks placement="footer" />
         </div>
       </div>
-      <div className="section-inner footer-bottom">
+      <div className="editorial-footer-inner editorial-footer-end">
         <p>© 2026 SoraJPNZ. All rights reserved.</p>
+        <a href="#site-top" className="editorial-top-link" aria-label={topLabel} title={topLabel}>
+          <i className="ri-arrow-up-line" aria-hidden="true" />
+        </a>
       </div>
     </footer>
   );

@@ -22,14 +22,15 @@ const { buildHomeDetourItems, drawHomeDetour } = await import(toModule(compile(s
 const video = { id: 'abcdefghijk', title: 'A supplied public video', date: '2026-10-07', url: 'https://example.invalid', thumbnail: '/checked-thumbnail.jpg' };
 const japanese = buildHomeDetourItems('ja', [video, video, { ...video, id: 'invalid' }]);
 const english = buildHomeDetourItems('en', [video]);
-assert.equal(japanese.length, 5);
-assert.equal(english.length, 4);
+assert.equal(japanese.length, 4);
+assert.equal(english.length, 3);
 assert.equal(japanese.filter((item) => item.kind === 'video').length, 1, 'Video IDs are validated and deduplicated');
 assert.equal(japanese.find((item) => item.kind === 'video').href, 'https://www.youtube.com/watch?v=abcdefghijk', 'Video destinations are canonical, not supplied arbitrary URLs');
 for (const [locale, items] of [['ja', japanese], ['en', english]]) {
   for (const item of items) {
     assert.ok(item.href.startsWith(`/${locale}/projects/`) || item.href === '/ja/blog/auckland-living-cost-hourly-wage' || item.href.startsWith('https://www.youtube.com/watch?v='));
     assert.ok(!/first-surfcasting|shore-fishing/.test(item.href), 'Unpublished notes are never in the deck');
+    assert.ok(!item.href.endsWith('/rent-radar'), 'Rent Radar remains on Projects, not Home');
     if (locale === 'en') assert.ok(!item.href.startsWith('/ja/'), 'English has no Japanese article destinations');
   }
 }
@@ -167,14 +168,14 @@ assert.equal(expression(open, 'href', componentAst), 'selected.href');
 assert.equal(expression(open, 'target', componentAst), "external ? '_blank' : undefined");
 assert.equal(expression(open, 'rel', componentAst), "external ? 'noopener noreferrer' : undefined");
 
-const home = await readFile(new URL('../src/pages/Home.tsx', import.meta.url), 'utf8');
-const homeAst = ts.createSourceFile('Home.tsx', home, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+const home = await readFile(new URL('../src/components/home/HomeSections.tsx', import.meta.url), 'utf8');
+const homeAst = ts.createSourceFile('HomeSections.tsx', home, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const homeElements = jsxElements(homeAst);
 const detours = homeElements.filter(({ opening }) => opening.tagName.getText(homeAst) === 'HomeDetour');
-const heroes = homeElements.filter(({ opening }) => opening.tagName.getText(homeAst) === 'section' && attribute(opening, 'className')?.text === 'index-hero');
-assert.equal(detours.length, 1, 'Home renders one discovery camera, not a duplicate below the hero');
-assert.equal(heroes.length, 1);
-assert.ok(isWithin(detours[0].node, heroes[0].node), 'The discovery camera belongs inside the hero');
+const notes = homeElements.filter(({ opening }) => opening.tagName.getText(homeAst) === 'section' && attribute(opening, 'id')?.text === 'notes');
+assert.equal(detours.length, 1, 'Home renders one discovery camera');
+assert.equal(notes.length, 1);
+assert.ok(isWithin(detours[0].node, notes[0].node), 'The discovery camera belongs with the Notes');
 console.log('PASS: detour public routes, locale boundary, canonical video URLs, shuffle cycles and no immediate repeat');
-console.log('PASS: hero camera placement, decorative bitmap dimensions, exact Click!? label, native 44px shutter, localized names and reduced motion');
+console.log('PASS: Notes camera placement, decorative bitmap dimensions, exact Click!? label, native 44px shutter, localized names and reduced motion');
 console.log('PASS: explicit result destination and separate polite result status');

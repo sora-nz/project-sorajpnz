@@ -9,6 +9,7 @@ export const assets = {
   projectsBg: '/assets/homepage2.jpg',
   profileBg: '/assets/homepage3.jpg',
   aucklandHarbour: '/assets/home/auckland-harbour-view.jpg',
+  homeCoastPoster: '/assets/home/v0/coast-poster.webp',
   westCoastRocks: '/assets/home/west-coast-rocks.jpg',
   dashboard: '/assets/nz-relocation-dashboard.png',
   rentRadar: '/assets/rentradar.png',
@@ -187,6 +188,105 @@ export const common = {
     emailMe: 'メールする',
     backToProjects: 'プロジェクト一覧へ戻る',
     footerPrivacyOfficer: '個人情報のお問い合わせ: privacy@sorajpnz.com'
+  }
+} as const;
+
+type HomeLessonDestination =
+  | { kind: 'superprof'; href: string }
+  | { kind: 'page'; href: `/${Locale}/${string}` };
+
+type HomeLesson = {
+  title: string;
+  description: string;
+  languageNote: string;
+  action: string;
+  platformNote: string;
+  destination: HomeLessonDestination;
+};
+
+export const homeIeltsLessons: Record<Locale, HomeLesson> = {
+  ja: {
+    title: 'オンライン IELTS Writing 対策',
+    description: 'Theaと、Academic・GeneralのWriting Task 2を目標に合わせて練習します。',
+    languageNote: 'レッスンは英語です。オンライン、またはAucklandでの対面に対応しています。',
+    action: 'プロフィール・料金を見る',
+    platformNote: 'SuperprofのStudent Passの利用料は授業料と別です。料金・空き枠・利用条件はリンク先でご確認ください。',
+    destination: { kind: 'superprof', href: links.theaSuperprof }
+  },
+  en: {
+    title: 'Online IELTS Writing with Thea',
+    description: 'Practise Academic or General IELTS Writing Task 2 with Thea, with lessons tailored to your goals.',
+    languageNote: 'Lessons are in English, online or in person in Auckland.',
+    action: 'View profile and rates',
+    platformNote: 'The Superprof Student Pass fee is separate from lesson fees. Check rates, availability and terms on Superprof.',
+    destination: { kind: 'superprof', href: links.theaSuperprof }
+  }
+};
+
+export const homeRedesignCopy = {
+  ja: {
+    aboutTitle: 'SoraとThea',
+    aboutText: 'Aucklandで暮らすSoraです。Theaとの日常や海へ出かけた日は動画に。家賃や仕事など、暮らしていて気になったことは、数字で確かめてノートや計算機に残しています。',
+    photoAlt: 'ニュージーランドの山道で撮ったSoraとTheaの写真',
+    photoCaption: 'Taranaki、ニュージーランド',
+    projectsTitle: 'つくったもの',
+    projectsIntro: 'NZで暮らすうちに気になった家賃や生活費を、自分でも試せる形にしました。',
+    calculatorSummary: '時給や週の家賃を変えて、月にいくら残りそうか試せます。',
+    relocationSummary: '公開データを使って、地域ごとの家賃負担を比較。食費や為替も一緒に見られます。',
+    calculatorAction: '計算機を試す',
+    caseStudyAction: '制作記録を読む',
+    dashboardAction: 'ダッシュボードの制作記録を読む',
+    allProjects: 'プロジェクト一覧',
+    videosTitle: '海と暮らしの記録',
+    videosIntro: 'Theaと釣りに出かけた日や、ニュージーランドでのふだんの暮らし。',
+    videosWatch: 'YouTubeで見る',
+    videosNote: '動画の補足ノートを読む',
+    videosChannel: 'YouTubeですべての動画を見る',
+    videosFallback: '確認済みの投稿を表示しています。最新の動画はYouTubeでご覧ください。',
+    servicesTitle: 'ご相談・レッスン',
+    servicesIntro: 'データや仕事のことはSoraへ。IELTS WritingのレッスンはTheaが担当しています。',
+    soraService: 'データ・業務改善のご相談',
+    soraServiceDescription: 'データの見せ方や手作業の見直しなど、プロジェクトや仕事に関するご連絡はこちらから。',
+    soraServiceAction: 'お問い合わせへ',
+    notesTitle: 'ニュージーランド生活のノート',
+    notesIntro: 'Aucklandで暮らして気になったことを、あとから読み返せる形に。',
+    allNotes: 'すべてのノートを見る',
+    contactTitle: 'お問い合わせ',
+    contactIntro: '仕事や共同制作、サイトに掲載しているツールについてのご連絡はこちらから。',
+    contactAction: 'お問い合わせフォーム',
+    supportAction: '活動を応援する'
+  },
+  en: {
+    aboutTitle: 'Sora & Thea',
+    aboutText: 'I’m Sora, based in Auckland. I build calculators and dashboards around questions that come up in everyday life. Thea and I also film our days by the coast and elsewhere in New Zealand.',
+    photoAlt: 'Sora and Thea on a walking track in New Zealand',
+    photoCaption: 'Taranaki, New Zealand',
+    projectsTitle: 'Selected projects',
+    projectsIntro: 'Tools for comparing real costs, with the data and assumptions behind each project.',
+    calculatorSummary: 'Change wages and weekly rent to see what could be left in a monthly budget.',
+    relocationSummary: 'Compare rental affordability using public data on rent, food prices and exchange rates.',
+    calculatorAction: 'Try the calculator',
+    caseStudyAction: 'Read the case study',
+    dashboardAction: 'Read about the dashboard',
+    allProjects: 'View all projects',
+    videosTitle: 'Life by the coast',
+    videosIntro: 'Fishing trips, days by the water and a little of everyday New Zealand life with Thea.',
+    videosWatch: 'Watch on YouTube',
+    videosNote: 'Read the video note',
+    videosChannel: 'See all videos on YouTube',
+    videosFallback: 'Showing previous uploads. Visit YouTube for the latest videos.',
+    servicesTitle: 'Enquiries and lessons',
+    servicesIntro: 'Contact Sora about data or workflows, or find out about IELTS Writing lessons with Thea.',
+    soraService: 'Data & workflow enquiries',
+    soraServiceDescription: 'Get in touch about data projects, reporting or making a manual workflow easier to use.',
+    soraServiceAction: 'Contact Sora',
+    notesTitle: 'Notes from New Zealand',
+    notesIntro: 'My articles are in Japanese for now.',
+    allNotes: 'Visit the Notes hub',
+    contactTitle: 'Get in touch',
+    contactIntro: 'Contact me about analyst roles, projects or working together.',
+    contactAction: 'Open the contact form',
+    supportAction: 'Buy Me a Coffee'
   }
 } as const;
 
