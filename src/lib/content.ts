@@ -234,7 +234,9 @@ export const homeIeltsLessons: Record<Locale, HomeLesson> = {
 export const homeRedesignCopy = {
   ja: {
     aboutLabel: 'ふたりについて',
-    aboutText: 'NZ生活8年目。Aucklandで暮らして気になった家賃や生活費のことを、データで確かめ、自分でも試せる計算機やダッシュボードにしています。休日にTheaと釣りに出かけた日や、ふたりのふだんの暮らしは動画に残しています。',
+    aboutSora: '日本生まれ、日本育ち。日本の公立高校を卒業したあと、英語が嫌いだった私は、なぜか海外へ留学。気づけばニュージーランドの大学を卒業し、NZ生活も8年目です。',
+    aboutThea: 'フィリピンで私と出会い、一緒にニュージーランドへ。私から見ると、英語はネイティブ顔負け。IELTSはOverall 8.5です。',
+    aboutText: 'Aucklandで暮らして気になったことを、データで確かめて分かりやすくシェアしていきます。休日にパートナーのTheaと釣りに出かけた日や、ふたりの暮らしは動画に残しています。',
     photoAlt: 'ニュージーランドの山道で撮ったSoraとTheaの写真',
     photoCaption: 'タラナキ、ニュージーランド',
     projectsTitle: 'プロジェクト',
@@ -261,7 +263,9 @@ export const homeRedesignCopy = {
   },
   en: {
     aboutLabel: 'A little about us',
-    aboutText: 'I’m Sora, now in my eighth year in New Zealand. I build calculators and dashboards to compare rent and everyday costs. Thea and I also film our weekends fishing and our everyday life here.',
+    aboutSora: 'I was born and raised in Japan. I hated English, yet somehow ended up studying abroad after graduating from a public high school. I went on to graduate from a university in New Zealand, and I’m now in my eighth year here.',
+    aboutThea: 'Thea and I met in the Philippines and moved to New Zealand together. Her English still amazes me. She scored 8.5 overall on the IELTS.',
+    aboutText: 'When something about life in Auckland makes me curious, I look at the data and share what I find in plain language. Thea and I also film our fishing trips and bits of everyday life together.',
     photoAlt: 'Sora and Thea on a walking track in New Zealand',
     photoCaption: 'Taranaki, New Zealand',
     projectsTitle: 'Selected Projects',

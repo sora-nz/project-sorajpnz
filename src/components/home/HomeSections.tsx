@@ -45,6 +45,8 @@ export function HomeAbout({ locale, number }: HomeSectionProps) {
           <div className="about-copy">
             <SectionIndex number={number} category={copy.aboutLabel} language={locale} />
             <h2 className="section-title" id="about-heading" lang="en">Sora &amp; Thea</h2>
+            <p><strong lang="en">Sora:</strong> {copy.aboutSora}</p>
+            <p><strong lang="en">Thea:</strong> {copy.aboutThea}</p>
             <p>{copy.aboutText}</p>
           </div>
         </div>
