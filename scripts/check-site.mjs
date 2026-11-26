@@ -76,14 +76,17 @@ assert.ok(content.includes('初回は30分の無料体験レッスン') && conte
 assert.ok(!sections.includes('soraService') && sections.includes('links.linkedin'), 'Sora work enquiries are on Contact, not a service card');
 assert.ok(['Listening', 'Reading', 'Writing', 'Speaking'].every((skill) => sections.includes(`label: '${skill}'`)));
 assert.ok(!/<form\b|<iframe\b|<script\b|localStorage|sessionStorage/.test(tutoring), 'Tutoring adds no booking form, embed, tracking or storage');
-assert.ok(tutoring.includes('<TheaLessonVisual />'), 'Both Home locales include the lesson illustration');
-const lessonVisual = await readFile('src/components/TheaLessonVisual.tsx', 'utf8');
-const lessonCss = await readFile('src/components/TheaLessonVisual.css', 'utf8');
-assert.ok(lessonVisual.includes('aria-hidden="true"'), 'Lesson illustration is decorative, not an extra reading or tab target');
-assert.ok(lessonCss.includes('aspect-ratio: 8 / 5') && lessonCss.includes('width: 100%'), 'Lesson illustration has a stable responsive frame');
-assert.ok(lessonCss.includes('.index-tutoring:focus-within') && lessonCss.includes('1100ms ease-in-out 1'), 'Lesson gesture supports keyboard attention and plays once');
-assert.ok(lessonCss.includes('prefers-reduced-motion: no-preference') && lessonCss.includes('animation: none !important') && lessonCss.includes('transition: none !important'), 'Lesson motion is optional');
-assert.ok(!/infinite|<iframe\b|<script\b|https?:\/\//.test(lessonVisual + lessonCss), 'Lesson illustration has no ambient loop or third-party embed');
+assert.match(tutoring, /<img src=\{assets\.homeTheaPortrait\} alt=\{lesson\.portraitAlt\} width=\{360\} height=\{480\} loading="lazy"/,
+  'Both Home locales include a local portrait with localized alt text and reserved dimensions');
+const portrait = await readFile('public/assets/home/v0/thea-ielts-portrait.webp');
+assert.equal(portrait.toString('ascii', 0, 4), 'RIFF');
+assert.equal(portrait.toString('ascii', 8, 12), 'WEBP');
+for (let offset = 12; offset + 8 <= portrait.length;) {
+  const chunk = portrait.toString('ascii', offset, offset + 4);
+  assert.ok(chunk !== 'EXIF' && chunk !== 'XMP ', 'The public portrait does not include personal camera metadata');
+  const size = portrait.readUInt32LE(offset + 4);
+  offset += 8 + size + size % 2;
+}
 for (const match of content.matchAll(/footerPrivacyOfficer: '([^']+)'/g)) {
   assert.ok(match[1].includes('privacy@sorajpnz.com'), 'Privacy email remains available');
   assert.ok(!match[1].includes('Sora Oya'), 'Privacy contact does not display a personal name');

@@ -3,7 +3,6 @@ import { localize } from '../../lib/routes';
 import { homeVideoFallback, recentVideos } from '../../lib/videos';
 import type { HomeVideo } from '../../lib/youtubeFeed';
 import { HomeDetour } from '../HomeDetour';
-import { TheaLessonVisual } from '../TheaLessonVisual';
 import { VideoThumbnail } from '../VideoThumbnail';
 import './IeltsSection.css';
 
@@ -162,10 +161,16 @@ export function HomeIelts({ locale, number }: HomeSectionProps) {
     <section id="ielts" className="ielts-section section-spacer" aria-labelledby="ielts-heading">
       <div className="section-shell">
         <div className="ielts-panel index-tutoring" data-reveal>
-          <div className="ielts-copy">
+          <div className="ielts-heading">
             <SectionIndex number={number} category="IELTS" />
             <h2 className="ielts-title" id="ielts-heading">{lesson.title}</h2>
             <p className="ielts-credentials">{lesson.credentials}</p>
+          </div>
+          <figure className="ielts-portrait">
+            <img src={assets.homeTheaPortrait} alt={lesson.portraitAlt} width={360} height={480} loading="lazy" decoding="async" />
+            <figcaption><strong lang="en">Thea</strong><span>{lesson.portraitCaption}</span></figcaption>
+          </figure>
+          <div className="ielts-copy">
             <p className="ielts-description">{lesson.description}</p>
             <p className="ielts-format">{lesson.format}</p>
             <a className="ielts-action" href={lesson.destination.href} target={isExternal ? '_blank' : undefined} rel={isExternal ? 'noopener noreferrer' : undefined}>
@@ -174,7 +179,6 @@ export function HomeIelts({ locale, number }: HomeSectionProps) {
             <p className="ielts-intro-offer">{lesson.introOffer}</p>
             {isExternal && <p className="ielts-platform-note">{lesson.platformNote}</p>}
           </div>
-          <div className="ielts-illustration"><TheaLessonVisual /></div>
           <ul className="ielts-skills" role="list" aria-label={locale === 'ja' ? 'IELTSの4技能' : 'Four IELTS skills'}>
             {ieltsSkills.map(({ label, icon }) => (
               <li key={label}><i className={icon} aria-hidden="true" /><span lang="en">{label}</span></li>

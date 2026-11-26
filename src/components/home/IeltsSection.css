@@ -5,18 +5,17 @@
   --ielts-rule: #ffffff45;
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 40px 56px;
+  grid-template-areas: 'heading portrait' 'copy portrait' 'skills skills';
+  align-items: start;
+  gap: 28px 56px;
   padding: 50px 56px 28px;
   border-radius: var(--home-panel-radius, 28px);
   background: var(--forest);
   color: var(--paper);
 }
 
-.home-redesign .ielts-copy,
-.home-redesign .ielts-illustration {
-  min-inline-size: 0;
-}
+.home-redesign .ielts-heading { grid-area: heading; min-inline-size: 0; }
+.home-redesign .ielts-copy { grid-area: copy; min-inline-size: 0; }
 
 .home-redesign .ielts-panel .section-index,
 .home-redesign .ielts-panel .section-index > span:first-child {
@@ -38,6 +37,7 @@
   text-wrap: pretty;
   overflow-wrap: anywhere;
 }
+.home-redesign .ielts-description { margin-block-start: 0; }
 
 .home-redesign .ielts-credentials {
   color: #f3c8aa;
@@ -91,15 +91,39 @@
 .home-redesign .ielts-intro-offer { font-weight: 700; }
 .home-redesign .ielts-platform-note { color: var(--ielts-muted); }
 
-.home-redesign .ielts-illustration .thea-lesson-visual {
-  inline-size: 100%;
-  max-inline-size: 410px;
+.home-redesign .ielts-portrait {
+  grid-area: portrait;
+  align-self: center;
+  inline-size: min(100%, 320px);
   margin: 0 auto;
+  min-inline-size: 0;
+}
+
+.home-redesign .ielts-portrait img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 1px solid var(--ielts-rule);
   border-radius: 8px;
 }
 
+.home-redesign .ielts-portrait figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding-block-start: 10px;
+  color: var(--ielts-muted);
+  font-size: .8125rem;
+  line-height: 1.4;
+}
+
+.home-redesign .ielts-portrait figcaption strong { color: var(--paper); }
+
 .home-redesign .ielts-skills {
-  grid-column: 1 / -1;
+  grid-area: skills;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   padding: 12px 0 0;
@@ -133,13 +157,11 @@
 @media (max-width: 720px) {
   .home-redesign .ielts-panel {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'heading' 'portrait' 'copy' 'skills';
     padding: 26px 24px 16px;
     border-radius: var(--home-panel-radius, 18px);
   }
-  .home-redesign .ielts-illustration .thea-lesson-visual {
-    max-inline-size: 335px;
-    margin-inline: 0;
-  }
+  .home-redesign .ielts-portrait { inline-size: min(100%, 224px); }
 }
 
 @media (max-width: 460px) {

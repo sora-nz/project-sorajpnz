@@ -11,6 +11,7 @@ export const assets = {
   aucklandHarbour: '/assets/home/auckland-harbour-view.jpg',
   homeCoastPoster: '/assets/home/v0/coast-poster.webp',
   homeAboutPhoto: '/assets/home/v0/sora-and-thea.webp',
+  homeTheaPortrait: '/assets/home/v0/thea-ielts-portrait.webp',
   editorialLogoMark: '/assets/home/v0/sorajpnz-mark.png',
   westCoastRocks: '/assets/home/west-coast-rocks.jpg',
   dashboard: '/assets/nz-relocation-dashboard.png',
@@ -200,6 +201,8 @@ type HomeLessonDestination =
 type HomeLesson = {
   credentials: string;
   title: string;
+  portraitAlt: string;
+  portraitCaption: string;
   description: string;
   format: string;
   action: string;
@@ -212,6 +215,8 @@ export const homeIeltsLessons: Record<Locale, HomeLesson> = {
   ja: {
     credentials: 'CELTA・TEFL資格保有 · 指導歴9年 · IELTS Band 8.5',
     title: 'Thea の IELTS・英語レッスン',
+    portraitAlt: 'Theaのポートレート',
+    portraitCaption: 'IELTS・英語講師',
     description: 'Academic・Generalの両方に対応し、Listening・Reading・Writing・Speakingの4技能すべてをレベルに合わせて指導します。特にWriting Task 2や試験戦略を得意としており、一人ひとりの課題に沿ったフィードバックと実戦形式で目標スコアを目指します。',
     format: 'レッスンは英語（基本60分）。オンライン（Teams）またはAucklandでの対面に対応しています。',
     action: 'Superprofで詳細・料金を見る',
@@ -222,6 +227,8 @@ export const homeIeltsLessons: Record<Locale, HomeLesson> = {
   en: {
     credentials: "CELTA & TEFL Certified · 9 Years' Experience · IELTS Band 8.5",
     title: 'IELTS & English Lessons with Thea',
+    portraitAlt: 'Portrait of Thea',
+    portraitCaption: 'IELTS & English tutor',
     description: 'Structured, personalized lessons for IELTS (Academic & General) and general English across all four skills—Listening, Reading, Writing, and Speaking—with a specialty in Writing Task 2 and practical test strategies.',
     format: 'Typically 60 minutes in English, available online (Teams) or in person in Auckland.',
     action: 'View profile & rates on Superprof',
