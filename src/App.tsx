@@ -27,7 +27,7 @@ export function App() {
 
   useEffect(() => {
     if (window.location.pathname !== path) {
-      window.history.replaceState({}, '', path);
+      window.history.replaceState({}, '', path + window.location.search + window.location.hash);
     }
 
     const handlePop = () => setPath(normalizePath(window.location.pathname));

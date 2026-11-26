@@ -9,10 +9,16 @@ export function HeroCalculatorPreview({ locale }: { locale: Locale }) {
   const [hourlyWage, setHourlyWage] = useState(defaultNzLifeInputs.hourlyWage);
   const [weeklyRent, setWeeklyRent] = useState(defaultNzLifeInputs.weeklyRent);
   const [ownsCar, setOwnsCar] = useState(defaultNzLifeInputs.ownsCar);
-  const { monthlyRemaining, carMonthlyCost } = calculateNzLifeReality({
+  const { monthlyRemaining, carMonthlyCost, monthlyFactor, monthlyIncomeUsedForCalculation, monthlyExpenses } = calculateNzLifeReality({
     ...defaultNzLifeInputs, hourlyWage, weeklyRent, ownsCar
   });
   const format = new Intl.NumberFormat(ja ? 'ja-NZ' : 'en-NZ', { maximumFractionDigits: 0 });
+  const monthlyRent = weeklyRent * monthlyFactor;
+  const breakdown = [
+    { label: ja ? '手取り収入 / 月' : 'Take-home pay / month', value: monthlyIncomeUsedForCalculation },
+    { label: ja ? '家賃 / 月' : 'Rent / month', value: monthlyRent },
+    { label: ja ? 'その他の生活費 / 月' : 'Other living costs / month', value: monthlyExpenses - monthlyRent }
+  ];
   const ranges = [
     { key: 'rent', value: weeklyRent, update: setWeeklyRent, min: 0, max: 1000, step: 5, label: ja ? '週の家賃' : 'Weekly rent' },
     { key: 'wage', value: hourlyWage, update: setHourlyWage, min: 10, max: 60, step: 0.05, label: ja ? '時給（税引き前）' : 'Gross hourly wage' }
@@ -21,7 +27,9 @@ export function HeroCalculatorPreview({ locale }: { locale: Locale }) {
   return (
     <div className="phone-stage">
       <div className="calculator-phone" aria-labelledby={`${id}-title`}>
-        <img className="phone-frame" src="/assets/home/v0/iphone-frame.png" alt="" width={609} height={1243} decoding="async" />
+        <div className="phone-chassis" aria-hidden="true">
+          <img className="phone-frame" src="/assets/home/v0/iphone-frame.png" alt="" width={609} height={1243} decoding="async" />
+        </div>
         <div className="phone-screen">
           <div className="phone-camera" aria-hidden="true" />
           <div className="phone-app">
@@ -57,6 +65,11 @@ export function HeroCalculatorPreview({ locale }: { locale: Locale }) {
               <i className="ri-arrow-right-line" aria-hidden="true" />
             </a>
             <p className="phone-assumptions">{ja ? 'ほかの費用は計算機の初期値。手取りは概算です。' : 'Other costs use defaults. Take-home pay is an estimate.'}</p>
+            <dl className="phone-breakdown">
+              {breakdown.map(({ label, value }) => (
+                <div key={label}><dt>{label}</dt><dd>NZ${format.format(value)}</dd></div>
+              ))}
+            </dl>
           </div>
         </div>
       </div>

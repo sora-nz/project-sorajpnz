@@ -118,8 +118,16 @@ for (const options of [{}, { motion: false }, { saveData: true }, { supported: f
     const [frameId, draw] = env.frames.entries().next().value;
     env.frames.delete(frameId);
     draw();
-    assert.ok(Number(styles.get('--scene-progress')) > 0);
+    const firstProgress = Number(styles.get('--scene-progress'));
+    assert.ok(firstProgress > 0 && firstProgress < 0.6, 'The scene eases rather than jumping directly to its scroll target');
+    for (let count = 0; env.frames.size && count < 100; count += 1) {
+      const [id, step] = env.frames.entries().next().value;
+      env.frames.delete(id);
+      step();
+    }
+    assert.equal(env.frames.size, 0, 'Frames stop after the scene reaches its target');
     assert.ok(Number(styles.get('--scene-scale')) < 0.93, 'The background visibly scales with scroll');
+    assert.ok(parseFloat(styles.get('--scene-height')) < 75, 'The crop opens to a wider landscape as the scene shrinks');
     obs.enter(hero, false);
     assert.equal(media.paused, true);
     assert.equal(env.frames.size, 0);

@@ -5110,7 +5110,7 @@ img {
   margin-bottom: calc(-1 * var(--masthead-overlay-size));
   padding-inline: clamp(12px, 1.2%, 24px);
 }
-.home-redesign :is(#about, #projects, #videos, #services, #notes, #contact) {
+.home-redesign :is(#about, #projects, #videos, #ielts, #notes, #contact) {
   scroll-margin-top: calc(var(--masthead-overlay-size) + 12px);
 }
 .masthead-shell {

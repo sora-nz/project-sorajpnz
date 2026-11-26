@@ -198,29 +198,35 @@ type HomeLessonDestination =
   | { kind: 'page'; href: `/${Locale}/${string}` };
 
 type HomeLesson = {
+  credentials: string;
   title: string;
   description: string;
-  languageNote: string;
+  format: string;
   action: string;
+  introOffer: string;
   platformNote: string;
   destination: HomeLessonDestination;
 };
 
 export const homeIeltsLessons: Record<Locale, HomeLesson> = {
   ja: {
-    title: 'オンライン IELTS Writing 対策',
-    description: 'Theaと、Academic・GeneralのWriting Task 2を目標に合わせて練習します。',
-    languageNote: 'レッスンは英語です。オンライン、またはAucklandでの対面に対応しています。',
-    action: 'プロフィール・料金を見る',
-    platformNote: 'SuperprofのStudent Passの利用料は授業料と別です。料金・空き枠・利用条件はリンク先でご確認ください。',
+    credentials: 'CELTA・TEFL資格保有 · 指導歴9年 · IELTS Band 8.5',
+    title: 'Thea の IELTS・英語レッスン',
+    description: 'Academic・Generalの両方に対応し、Listening・Reading・Writing・Speakingの4技能すべてをレベルに合わせて指導します。特にWriting Task 2や試験戦略を得意としており、一人ひとりの課題に沿ったフィードバックと実戦形式で目標スコアを目指します。',
+    format: 'レッスンは英語（基本60分）。オンライン（Teams）またはAucklandでの対面に対応しています。',
+    action: 'Superprofで詳細・料金を見る',
+    introOffer: '初回は30分の無料体験レッスンです。',
+    platformNote: 'SuperprofのStudent Passの利用料は授業料と別です。料金・利用条件はリンク先でご確認ください。',
     destination: { kind: 'superprof', href: links.theaSuperprof }
   },
   en: {
-    title: 'Online IELTS Writing with Thea',
-    description: 'Practise Academic or General IELTS Writing Task 2 with Thea, with lessons tailored to your goals.',
-    languageNote: 'Lessons are in English, online or in person in Auckland.',
-    action: 'View profile and rates',
-    platformNote: 'The Superprof Student Pass fee is separate from lesson fees. Check rates, availability and terms on Superprof.',
+    credentials: "CELTA & TEFL Certified · 9 Years' Experience · IELTS Band 8.5",
+    title: 'IELTS & English Lessons with Thea',
+    description: 'Structured, personalized lessons for IELTS (Academic & General) and general English across all four skills—Listening, Reading, Writing, and Speaking—with a specialty in Writing Task 2 and practical test strategies.',
+    format: 'Typically 60 minutes in English, available online (Teams) or in person in Auckland.',
+    action: 'View profile & rates on Superprof',
+    introOffer: 'Free 30-minute introductory lesson.',
+    platformNote: 'The Superprof Student Pass fee is separate from lesson fees. Check rates and terms on Superprof.',
     destination: { kind: 'superprof', href: links.theaSuperprof }
   }
 };
@@ -245,16 +251,11 @@ export const homeRedesignCopy = {
     videosNote: '動画の補足ノートを読む',
     videosChannel: 'YouTubeですべての動画を見る',
     videosFallback: '確認済みの投稿を表示しています。最新の動画はYouTubeでご覧ください。',
-    servicesTitle: 'ご相談・レッスン',
-    servicesIntro: 'データや仕事のことはSoraへ。IELTS WritingのレッスンはTheaが担当しています。',
-    soraService: 'データ・業務改善のご相談',
-    soraServiceDescription: 'データ分析や業務改善に関する仕事・共同制作のご相談は、お問い合わせからどうぞ。',
-    soraServiceAction: 'お問い合わせへ',
     notesTitle: '最近のノート',
     notesIntro: 'Aucklandで暮らして気になったことを、あとから読み返せる形に。',
     allNotes: 'すべてのノートを見る',
     contactTitle: 'お問い合わせ',
-    contactIntro: '仕事や共同制作、サイトに掲載しているツールについてのご連絡はこちらから。',
+    contactIntro: '採用・お仕事・共同制作のご連絡や、掲載しているツールについてのお問い合わせはこちらから。',
     contactAction: 'お問い合わせフォーム',
     supportAction: '活動を応援する'
   },
@@ -277,16 +278,11 @@ export const homeRedesignCopy = {
     videosNote: 'Read the video note',
     videosChannel: 'See all videos on YouTube',
     videosFallback: 'Showing previous uploads. Visit YouTube for the latest videos.',
-    servicesTitle: 'Enquiries and lessons',
-    servicesIntro: 'Contact Sora about data or workflows, or find out about IELTS Writing lessons with Thea.',
-    soraService: 'Data & workflow enquiries',
-    soraServiceDescription: 'Get in touch about analyst roles, data projects or working together to improve a workflow.',
-    soraServiceAction: 'Contact Sora',
     notesTitle: 'Recent Notes',
     notesIntro: 'My articles are in Japanese for now.',
     allNotes: 'Visit the Notes hub',
     contactTitle: 'Get in touch',
-    contactIntro: 'Contact me about analyst roles, projects or working together.',
+    contactIntro: 'Contact me about analyst roles, data projects or collaborations.',
     contactAction: 'Open the contact form',
     supportAction: 'Buy Me a Coffee'
   }

@@ -24,17 +24,28 @@ export function HomeHero({ locale }: { locale: Locale }) {
     const connection = (navigator as Navigator & { connection?: EventTarget & { saveData?: boolean } }).connection;
     let visible = false;
     let frame = 0;
+    let progress = 0;
+    let target = 0;
+
+    function paintScene() {
+      const eased = progress * (2 - progress);
+      layer?.style.setProperty('--scene-progress', String(progress));
+      layer?.style.setProperty('--scene-scale', String(1 - eased * 0.15));
+      layer?.style.setProperty('--scene-height', `${100 - eased * 37.5}%`);
+      layer?.style.setProperty('--scene-radius', `${48 * (1 - (1 - progress) ** 3)}px`);
+    }
 
     function draw() {
       frame = 0;
-      if (!preference.matches || !visible) return;
-      const distance = Math.min(1, Math.max(0, window.scrollY / 460));
-      const progress = distance * (2 - distance);
-      layer?.style.setProperty('--scene-progress', String(progress));
-      layer?.style.setProperty('--scene-scale', String(1 - progress * 0.15));
+      progress += (target - progress) * 0.13;
+      if (Math.abs(target - progress) < 0.001) progress = target;
+      paintScene();
+      if (progress !== target) frame = window.requestAnimationFrame(draw);
     }
 
     function onScroll() {
+      target = Math.max(0, Math.min(window.scrollY / 400, 1));
+      if (progress === target) return;
       if (!frame) frame = window.requestAnimationFrame(draw);
     }
 
@@ -48,15 +59,17 @@ export function HomeHero({ locale }: { locale: Locale }) {
           media.removeAttribute('src');
           media.load();
         }
-        layer?.style.removeProperty('--scene-progress');
-        layer?.style.removeProperty('--scene-scale');
+        for (const property of ['--scene-progress', '--scene-scale', '--scene-height', '--scene-radius']) {
+          layer?.style.removeProperty(property);
+        }
+        progress = target = 0;
       }
       window.removeEventListener('scroll', onScroll);
       window.cancelAnimationFrame(frame);
       frame = 0;
       if (motionAllowed && visible && !document.hidden) {
         window.addEventListener('scroll', onScroll, { passive: true });
-        draw();
+        onScroll();
         if (playIntent.current && !media.error) {
           if (!media.hasAttribute('src')) media.src = coastVideo;
           void media.play().catch(() => {});
@@ -109,7 +122,9 @@ export function HomeHero({ locale }: { locale: Locale }) {
           onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
           onEmptied={() => setPlaying(false)} onError={() => { setFailed(true); setPlaying(false); }} />
         <div className="hero-wash" />
-        <span className="hero-watermark">SORAJPNZ</span>
+        <svg className="hero-watermark" viewBox="0 0 1000 155" focusable="false">
+          <text x="500" y="150" textAnchor="middle" textLength="940" lengthAdjust="spacingAndGlyphs">SORAJPNZ</text>
+        </svg>
       </div>
       <div className="hero-content" data-reveal>
         <p className="hero-kicker">{ja ? 'ニュージーランドと日本のあいだで' : 'A life between New Zealand and Japan'}</p>

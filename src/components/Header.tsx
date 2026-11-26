@@ -51,12 +51,12 @@ export function Header({ locale, path, languageSwitchHref, showContact = true }:
     { label: 'About', href: '#about' },
     { label: 'Projects', href: '#projects' },
     { label: 'Videos', href: '#videos' },
-    { label: 'Work & IELTS', href: '#services' },
+    { label: 'IELTS', href: '#ielts' },
     { label: 'Notes', href: '#notes' }
   ] : [
     { label: 'About', href: '#about' },
     { label: 'Projects', href: '#projects' },
-    { label: 'Work & IELTS', href: '#services' },
+    { label: 'IELTS', href: '#ielts' },
     { label: 'Notes', href: '#notes' },
     { label: 'Videos', href: '#videos' }
   ];

@@ -44,8 +44,8 @@ const [home, hero, sections, phone] = await Promise.all([
   'src/pages/Home.tsx', 'src/components/home/HomeHero.tsx',
   'src/components/home/HomeSections.tsx', 'src/components/home/HeroCalculatorPreview.tsx'
 ].map((path) => readFile(path, 'utf8')));
-assert.ok(home.includes("ja: ['about', 'projects', 'videos', 'services', 'notes', 'contact']"));
-assert.ok(home.includes("en: ['about', 'projects', 'services', 'notes', 'videos', 'contact']"));
+assert.ok(home.includes("ja: ['about', 'projects', 'videos', 'ielts', 'notes', 'contact']"));
+assert.ok(home.includes("en: ['about', 'projects', 'ielts', 'notes', 'videos', 'contact']"));
 assert.ok(home.includes('useRecentVideos(homeVideoFallback)'), 'Home still supports ongoing updates with a known fallback');
 assert.ok(hero.includes('assets.homeCoastPoster') && hero.includes('fetchPriority="high"'));
 assert.ok(hero.includes('海とデータと、') && hero.includes('ふたりの暮らし。'));
@@ -67,11 +67,14 @@ const content = await readFile('src/lib/content.ts', 'utf8');
 assert.ok(content.includes("support: 'https://buymeacoffee.com/sorajpnz'"), 'Only the supplied support URL is used');
 const theaProfile = 'https://www.superprof.co.nz/celta-tefl-certified-spent-years-helping-students-ace-the-ielts-band-score-recent-ielts-take-academic-and.html';
 assert.ok(content.includes(`theaSuperprof: '${theaProfile}'`), 'Thea uses the supplied public profile URL');
-const tutoring = sections.match(/<article className="service-card index-tutoring"[\s\S]*?<\/article>/)?.[0];
-assert.ok(tutoring && tutoring.includes('<h3>') && tutoring.includes('lesson.destination.href'), 'Tutoring has a heading and centralized destination');
+const tutoring = sections.match(/<section id="ielts"[\s\S]*?<\/section>/)?.[0];
+assert.ok(tutoring && tutoring.includes('id="ielts-heading"') && tutoring.includes('lesson.destination.href'), 'Tutoring has a heading and centralized destination');
 assert.ok(tutoring.includes("'_blank'") && tutoring.includes("'noopener noreferrer'"), 'Tutoring link safely opens the external profile');
-assert.ok(content.includes('レッスンは英語です') && content.includes('Lessons are in English'));
+assert.ok(content.includes('レッスンは英語（基本60分）') && content.includes('Typically 60 minutes in English'));
 assert.ok(content.includes('Student Passの利用料は授業料と別') && content.includes('Student Pass fee is separate from lesson fees'));
+assert.ok(content.includes('初回は30分の無料体験レッスン') && content.includes('Free 30-minute introductory lesson'));
+assert.ok(!sections.includes('soraService') && sections.includes('links.linkedin'), 'Sora work enquiries are on Contact, not a service card');
+assert.ok(['Listening', 'Reading', 'Writing', 'Speaking'].every((skill) => sections.includes(`label: '${skill}'`)));
 assert.ok(!/<form\b|<iframe\b|<script\b|localStorage|sessionStorage/.test(tutoring), 'Tutoring adds no booking form, embed, tracking or storage');
 assert.ok(tutoring.includes('<TheaLessonVisual />'), 'Both Home locales include the lesson illustration');
 const lessonVisual = await readFile('src/components/TheaLessonVisual.tsx', 'utf8');

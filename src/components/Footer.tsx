@@ -10,11 +10,12 @@ type FooterProps = {
 export function Footer({ locale, showScene = false }: FooterProps) {
   const t = common[locale];
   const topLabel = locale === 'ja' ? 'ページの先頭へ' : 'Back to top';
-  const nav = [
+  const nav: { label: string; href: string; target?: string }[] = [
     { label: t.home, href: localize(locale) },
     { label: t.blog, href: localize(locale, '/blog') },
     { label: t.projects, href: localize(locale, '/projects') },
     { label: t.links, href: localize(locale, '/links') },
+    { label: 'IELTS', href: `${localize(locale)}#ielts`, target: '_self' },
     { label: locale === 'ja' ? '生活費の計算機' : 'Life Reality Calculator', href: localize(locale, '/tools/nz-life-reality-calculator') }
   ];
   const legal = [
@@ -46,7 +47,7 @@ export function Footer({ locale, showScene = false }: FooterProps) {
           <h2>{t.navigation}</h2>
           <nav aria-label={t.navigation}>
             {nav.map((item) => (
-              <a key={item.href} href={item.href}>
+              <a key={item.href} href={item.href} target={item.target}>
                 {item.label}
               </a>
             ))}

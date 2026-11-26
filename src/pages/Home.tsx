@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Footer } from '../components/Footer';
 import { Header } from '../components/Header';
 import { HomeHero } from '../components/home/HomeHero';
-import { HomeAbout, HomeContact, HomeNotes, HomeProjects, HomeServices, HomeVideos } from '../components/home/HomeSections';
+import { HomeAbout, HomeContact, HomeIelts, HomeNotes, HomeProjects, HomeVideos } from '../components/home/HomeSections';
 import { assets, seo, type Locale } from '../lib/content';
 import { pageJsonLd, useMeta } from '../lib/useMeta';
 import { useRecentVideos } from '../lib/useRecentVideos';
@@ -10,8 +10,8 @@ import { homeVideoFallback } from '../lib/videos';
 import './Home.css';
 
 const sectionOrder = {
-  ja: ['about', 'projects', 'videos', 'services', 'notes', 'contact'],
-  en: ['about', 'projects', 'services', 'notes', 'videos', 'contact']
+  ja: ['about', 'projects', 'videos', 'ielts', 'notes', 'contact'],
+  en: ['about', 'projects', 'ielts', 'notes', 'videos', 'contact']
 } as const;
 
 export function Home({ locale, path }: { locale: Locale; path: string }) {
@@ -52,6 +52,14 @@ export function Home({ locale, path }: { locale: Locale; path: string }) {
     };
   }, [locale]);
 
+  useEffect(() => {
+    if (window.location.hash !== '#ielts') return;
+    const frame = window.requestAnimationFrame(() => {
+      main.current?.querySelector('#ielts')?.scrollIntoView({ behavior: 'instant' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [locale]);
+
   return (
     <div className="page home-redesign" lang={locale}>
       <a className="home-skip-link" href="#home-main">{locale === 'ja' ? '本文へ移動' : 'Skip to content'}</a>
@@ -64,7 +72,7 @@ export function Home({ locale, path }: { locale: Locale; path: string }) {
             case 'about': return <HomeAbout key={section} {...props} />;
             case 'projects': return <HomeProjects key={section} {...props} />;
             case 'videos': return <HomeVideos key={section} {...props} videos={videos} videoStatus={videoStatus} />;
-            case 'services': return <HomeServices key={section} {...props} />;
+            case 'ielts': return <HomeIelts key={section} {...props} />;
             case 'notes': return <HomeNotes key={section} {...props} videos={videos} videoStatus={videoStatus} />;
             case 'contact': return <HomeContact key={section} {...props} />;
           }

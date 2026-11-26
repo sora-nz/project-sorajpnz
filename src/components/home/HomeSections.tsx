@@ -5,6 +5,7 @@ import type { HomeVideo } from '../../lib/youtubeFeed';
 import { HomeDetour } from '../HomeDetour';
 import { TheaLessonVisual } from '../TheaLessonVisual';
 import { VideoThumbnail } from '../VideoThumbnail';
+import './IeltsSection.css';
 
 type HomeSectionProps = { locale: Locale; number: number };
 type HomeMediaSectionProps = HomeSectionProps & {
@@ -145,32 +146,38 @@ export function HomeVideos({ locale, number, videos, videoStatus }: HomeMediaSec
   );
 }
 
-export function HomeServices({ locale, number }: HomeSectionProps) {
-  const copy = homeRedesignCopy[locale];
+const ieltsSkills = [
+  { label: 'Listening', icon: 'ri-headphone-line' },
+  { label: 'Reading', icon: 'ri-book-open-line' },
+  { label: 'Writing', icon: 'ri-pencil-line' },
+  { label: 'Speaking', icon: 'ri-chat-3-line' }
+] as const;
+
+export function HomeIelts({ locale, number }: HomeSectionProps) {
   const lesson = homeIeltsLessons[locale];
   const isExternal = lesson.destination.kind === 'superprof';
   return (
-    <section id="services" className="services-section section-spacer" aria-labelledby="services-heading">
+    <section id="ielts" className="ielts-section section-spacer" aria-labelledby="ielts-heading">
       <div className="section-shell">
-        <SectionHeader number={number} category="Services" id="services-heading" title={copy.servicesTitle} intro={copy.servicesIntro} />
-        <div className="services-grid" data-reveal>
-          <article className="service-card">
-            <div className="service-meta"><span className="service-icon" aria-hidden="true"><i className="ri-bar-chart-grouped-line" /></span><span>Sora</span></div>
-            <h3>{copy.soraService}</h3>
-            <p>{copy.soraServiceDescription}</p>
-            <a className="text-action" href={localize(locale, '/contact')}>{copy.soraServiceAction}<i className="ri-arrow-right-line" aria-hidden="true" /></a>
-          </article>
-          <article className="service-card index-tutoring">
-            <div className="service-meta"><span className="service-icon" aria-hidden="true"><i className="ri-pencil-line" /></span><span>Thea</span></div>
-            <h3>{lesson.title}</h3>
-            <p>{lesson.description}</p>
-            <p>{lesson.languageNote}</p>
-            <TheaLessonVisual />
-            <a className="text-action" href={lesson.destination.href} target={isExternal ? '_blank' : undefined} rel={isExternal ? 'noopener noreferrer' : undefined}>
-              {lesson.action}<i className={isExternal ? 'ri-arrow-right-up-line' : 'ri-arrow-right-line'} aria-hidden="true" />
+        <div className="ielts-panel index-tutoring" data-reveal>
+          <div className="ielts-copy">
+            <SectionIndex number={number} category="IELTS" />
+            <h2 className="ielts-title" id="ielts-heading">{lesson.title}</h2>
+            <p className="ielts-credentials">{lesson.credentials}</p>
+            <p className="ielts-description">{lesson.description}</p>
+            <p className="ielts-format">{lesson.format}</p>
+            <a className="ielts-action" href={lesson.destination.href} target={isExternal ? '_blank' : undefined} rel={isExternal ? 'noopener noreferrer' : undefined}>
+              <span>{lesson.action}</span><i className={isExternal ? 'ri-arrow-right-up-line' : 'ri-arrow-right-line'} aria-hidden="true" />
             </a>
-            {isExternal && <p className="service-note">{lesson.platformNote}</p>}
-          </article>
+            <p className="ielts-intro-offer">{lesson.introOffer}</p>
+            {isExternal && <p className="ielts-platform-note">{lesson.platformNote}</p>}
+          </div>
+          <div className="ielts-illustration"><TheaLessonVisual /></div>
+          <ul className="ielts-skills" role="list" aria-label={locale === 'ja' ? 'IELTSの4技能' : 'Four IELTS skills'}>
+            {ieltsSkills.map(({ label, icon }) => (
+              <li key={label}><i className={icon} aria-hidden="true" /><span lang="en">{label}</span></li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
