@@ -8,6 +8,11 @@
 - License source: https://raw.githubusercontent.com/google/fonts/main/ofl/notoserifjp/OFL.txt
 - Retrieved: 2026-11-04
 
+The separate `v0-hero-semibold.woff2` face is a v34 weight 600 subset for the
+Japanese coastal title. It uses the same source and license. Request
+`family=Noto Serif JP:wght@600` and the distinct characters in the Home hero
+title as the Google Fonts CSS API `text` parameter.
+
 This is an official Google Fonts text subset served by fonts.gstatic.com.
 It is hosted locally so visitors do not contact Google Fonts for this face.
 The subset is intended for Home display headings, not arbitrary body copy.

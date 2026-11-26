@@ -111,9 +111,15 @@ for (const options of [{}, { motion: false }, { saveData: true }, { supported: f
   } else {
     assert.equal(media.paused, false);
     assert.equal(attrs.get('src'), '/coast.mp4');
+    env.context.window.scrollY = 240;
     env.windowEvents.dispatchEvent(new Event('scroll'));
     env.windowEvents.dispatchEvent(new Event('scroll'));
     assert.equal(env.frames.size, 1, 'Many scroll events schedule one frame');
+    const [frameId, draw] = env.frames.entries().next().value;
+    env.frames.delete(frameId);
+    draw();
+    assert.ok(Number(styles.get('--scene-progress')) > 0);
+    assert.ok(Number(styles.get('--scene-scale')) < 0.93, 'The background visibly scales with scroll');
     obs.enter(hero, false);
     assert.equal(media.paused, true);
     assert.equal(env.frames.size, 0);

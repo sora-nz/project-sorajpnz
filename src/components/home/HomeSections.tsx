@@ -12,8 +12,8 @@ type HomeMediaSectionProps = HomeSectionProps & {
   videoStatus: 'loading' | 'live' | 'fallback';
 };
 
-function SectionIndex({ number, category }: { number: number; category: string }) {
-  return <p className="section-index" aria-hidden="true"><span>{String(number).padStart(2, '0')} /</span> <span lang="en">{category}</span></p>;
+function SectionIndex({ number, category, language = 'en' }: { number: number; category: string; language?: Locale }) {
+  return <p className="section-index" aria-hidden="true"><span>{String(number).padStart(2, '0')} /</span> <span lang={language}>{category}</span></p>;
 }
 
 function SectionHeader({ number, category, id, title, intro }: {
@@ -38,12 +38,12 @@ export function HomeAbout({ locale, number }: HomeSectionProps) {
       <div className="section-shell">
         <div className="about-panel" data-reveal>
           <figure className="about-image">
-            <img src={assets.blogTaranaki} alt={copy.photoAlt} width={1152} height={1536} loading="lazy" decoding="async" />
+            <img src={assets.homeAboutPhoto} alt={copy.photoAlt} width={1100} height={1467} loading="lazy" decoding="async" />
             <figcaption><i className="ri-map-pin-line" aria-hidden="true" />{copy.photoCaption}</figcaption>
           </figure>
           <div className="about-copy">
-            <SectionIndex number={number} category="About" />
-            <h2 className="section-title" id="about-heading">{copy.aboutTitle}</h2>
+            <SectionIndex number={number} category={copy.aboutLabel} language={locale} />
+            <h2 className="section-title" id="about-heading" lang="en">Sora &amp; Thea</h2>
             <p>{copy.aboutText}</p>
           </div>
         </div>

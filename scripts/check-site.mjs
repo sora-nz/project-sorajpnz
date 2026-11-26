@@ -48,7 +48,8 @@ assert.ok(home.includes("ja: ['about', 'projects', 'videos', 'services', 'notes'
 assert.ok(home.includes("en: ['about', 'projects', 'services', 'notes', 'videos', 'contact']"));
 assert.ok(home.includes('useRecentVideos(homeVideoFallback)'), 'Home still supports ongoing updates with a known fallback');
 assert.ok(hero.includes('assets.homeCoastPoster') && hero.includes('fetchPriority="high"'));
-assert.ok(hero.includes('海外生活や拠点選びの「実際どうなの？」を、NZ8年目の実体験とデータ・自作ツールで検証しています。'));
+assert.ok(hero.includes('海とデータと、') && hero.includes('ふたりの暮らし。'));
+assert.ok(hero.includes('日々の暮らしの記録と、データを活用したプロジェクトを紹介しています。'));
 assert.ok(phone.includes('calculateNzLifeReality(') && phone.includes('type="range"') && phone.includes('htmlFor='));
 assert.ok(phone.includes("localize(locale, '/tools/nz-life-reality-calculator')") && !/localStorage|sessionStorage|<dialog|fetch\(/.test(phone));
 assert.ok(sections.includes('.slice(0, 3)') && sections.includes('homeVideoFallback'));

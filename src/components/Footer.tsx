@@ -29,13 +29,15 @@ export function Footer({ locale, showScene = false }: FooterProps) {
       {showScene && (
         <div className="footer-scene" aria-hidden="true">
           <img src="/assets/home/v0/coast-poster.webp" alt="" width="1920" height="1084" loading="lazy" decoding="async" />
-          <span>SORAJPNZ</span>
+          <svg viewBox="0 0 1000 150" focusable="false" className="footer-scene-wordmark">
+            <text x="500" y="142" textAnchor="middle" textLength="970" lengthAdjust="spacingAndGlyphs">SORAJPNZ</text>
+          </svg>
         </div>
       )}
       <div className="editorial-footer-inner editorial-footer-grid">
         <div>
           <a className="editorial-footer-brand" href={localize(locale)}>
-            <img src={assets.logoMark} alt="" width="32" height="32" loading="lazy" decoding="async" />
+            <img src={assets.editorialLogoMark} alt="" width="32" height="32" loading="lazy" decoding="async" />
             <span>{t.name}</span>
           </a>
           <p>{t.siteTagline}</p>

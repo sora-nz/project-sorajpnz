@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { assets, type Locale } from '../../lib/content';
-import { localize } from '../../lib/routes';
 import { HeroCalculatorPreview } from './HeroCalculatorPreview';
 
 const coastVideo = '/assets/home/v0/coast-motion.mp4';
@@ -29,9 +28,10 @@ export function HomeHero({ locale }: { locale: Locale }) {
     function draw() {
       frame = 0;
       if (!preference.matches || !visible) return;
-      const progress = Math.min(1, Math.max(0, window.scrollY / 520));
+      const distance = Math.min(1, Math.max(0, window.scrollY / 460));
+      const progress = distance * (2 - distance);
       layer?.style.setProperty('--scene-progress', String(progress));
-      layer?.style.setProperty('--scene-scale', String(1 - progress * 0.045));
+      layer?.style.setProperty('--scene-scale', String(1 - progress * 0.15));
     }
 
     function onScroll() {
@@ -97,7 +97,6 @@ export function HomeHero({ locale }: { locale: Locale }) {
     }
   }
 
-  const calculator = localize(locale, '/tools/nz-life-reality-calculator');
   const playbackLabel = playing
     ? (ja ? '背景の動画を一時停止' : 'Pause background video')
     : (ja ? '背景の動画を再生' : 'Play background video');
@@ -113,25 +112,17 @@ export function HomeHero({ locale }: { locale: Locale }) {
         <span className="hero-watermark">SORAJPNZ</span>
       </div>
       <div className="hero-content" data-reveal>
-        <p className="hero-kicker"><span aria-hidden="true" /> SoraJPNZ <span aria-hidden="true" /></p>
+        <p className="hero-kicker">{ja ? 'ニュージーランドと日本のあいだで' : 'A life between New Zealand and Japan'}</p>
         <h1 className="hero-title" id="home-heading">
           {ja ? (
-            <span className="hero-line">NZの暮らしと生活費</span>
+            <><span className="hero-line">海とデータと、</span><span className="hero-line">ふたりの暮らし。</span></>
           ) : (
-            <><span className="hero-line">Business systems</span>{' '}<span className="hero-line">&amp; data projects</span></>
+            <><span className="hero-line">Life between Japan &amp;</span>{' '}<span className="hero-line">New Zealand, built with data.</span></>
           )}
         </h1>
         <p className="hero-description">{ja
-          ? '海外生活や拠点選びの「実際どうなの？」を、NZ8年目の実体験とデータ・自作ツールで検証しています。'
-          : 'I’m Sora, based in Auckland. I build calculators and dashboards and share the assumptions behind them.'}</p>
-        <div className="hero-actions">
-          <a className="hero-primary" href={ja ? calculator : localize(locale, '/projects')}>
-            {ja ? '計算機を試す' : 'View projects'} <i className="ri-arrow-right-line" aria-hidden="true" />
-          </a>
-          <a className="hero-secondary" href={ja ? localize(locale, '/blog') : calculator}>
-            {ja ? 'ノートを読む' : 'Try the calculator'} <i className="ri-arrow-right-line" aria-hidden="true" />
-          </a>
-        </div>
+          ? '日々の暮らしの記録と、データを活用したプロジェクトを紹介しています。'
+          : 'Practical calculators, data projects, and days by the sea with Thea.'}</p>
       </div>
       <HeroCalculatorPreview locale={locale} />
       {available && !failed && <button className="hero-playback" type="button" onClick={togglePlayback}

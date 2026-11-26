@@ -28,8 +28,11 @@ export function Header({ locale, path, languageSwitchHref, showContact = true }:
   }, [open]);
   const t = common[locale];
   const base = routeKey(path);
+  const home = base === '/';
   const alternateLocale = locale === 'en' ? 'ja' : 'en';
   const alternateLocaleHref = languageSwitchHref ?? swapLocale(path, alternateLocale);
+  const languageChoices = ['ja', 'en'] as const;
+  const languages = locale === 'ja' ? '表示言語' : 'Site language';
   const contactHref = localize(locale, '/contact');
   const menuLabel = open
     ? locale === 'ja'
@@ -38,12 +41,26 @@ export function Header({ locale, path, languageSwitchHref, showContact = true }:
     : locale === 'ja'
       ? 'メニューを開く'
       : 'Open menu';
-  const nav = [
+  const pageNav = [
     { label: t.home, href: localize(locale), match: '/' },
     { label: t.blog, href: localize(locale, '/blog'), match: '/blog' },
     { label: t.projects, href: localize(locale, '/projects'), match: '/projects' },
     { label: t.links, href: localize(locale, '/links'), match: '/links' }
   ];
+  const homeNav = locale === 'ja' ? [
+    { label: 'About', href: '#about' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Videos', href: '#videos' },
+    { label: 'Work & IELTS', href: '#services' },
+    { label: 'Notes', href: '#notes' }
+  ] : [
+    { label: 'About', href: '#about' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Work & IELTS', href: '#services' },
+    { label: 'Notes', href: '#notes' },
+    { label: 'Videos', href: '#videos' }
+  ];
+  const nav: { label: string; href: string; match?: string }[] = home ? homeNav : pageNav;
   const active = (match: string) => base === match || (match !== '/' && base.startsWith(`${match}/`));
 
   return (
@@ -52,23 +69,28 @@ export function Header({ locale, path, languageSwitchHref, showContact = true }:
       <header className="site-header editorial-header">
         <div className="masthead-shell">
           <a href={localize(locale)} className="masthead-brand" aria-label={locale === 'ja' ? 'SoraJPNZ ホーム' : 'SoraJPNZ home'}>
-            <img src={assets.logoMark} alt="" width="32" height="32" decoding="async" />
+            <img src={assets.editorialLogoMark} alt="" width="32" height="32" decoding="async" />
             <span>{t.name}</span>
           </a>
 
           <nav className="masthead-nav" aria-label={t.navigation}>
             {nav.map((item) => (
-              <a key={item.href} href={item.href} aria-current={active(item.match) ? 'page' : undefined}>
+              <a key={item.href} href={item.href} lang={home ? 'en' : undefined} aria-current={item.match && active(item.match) ? 'page' : undefined}>
                 {item.label}
               </a>
             ))}
           </nav>
 
           <div className="masthead-actions">
-            <a className="masthead-language" href={alternateLocaleHref} hrefLang={alternateLocale} aria-label={locale === 'ja' ? 'Switch to English' : '日本語に切り替える'}>
-              <i className="ri-global-line" aria-hidden="true" />
-              <span lang="en">{locale === 'ja' ? 'English' : 'Japanese'}</span>
-            </a>
+            <nav className="masthead-language-switch" aria-label={languages}>
+              {languageChoices.map((choice) => (
+                <a key={choice} href={choice === locale ? path : alternateLocaleHref} hrefLang={choice}
+                  aria-current={choice === locale ? 'true' : undefined}
+                  aria-label={choice === 'ja' ? (locale === 'ja' ? '日本語' : '日本語に切り替える') : (locale === 'en' ? 'English' : 'Switch to English')}>
+                  {choice.toUpperCase()}
+                </a>
+              ))}
+            </nav>
             {showContact && (
               <a className="masthead-contact" href={contactHref} aria-current={base === '/contact' ? 'page' : undefined}>
                 {t.contact}<i className="ri-arrow-right-up-line" aria-hidden="true" />
@@ -82,7 +104,7 @@ export function Header({ locale, path, languageSwitchHref, showContact = true }:
 
           <nav className="masthead-mobile-nav" id={menuId} aria-label={t.navigation} hidden={!open}>
             {nav.map((item) => (
-              <a key={item.href} href={item.href} aria-current={active(item.match) ? 'page' : undefined} onClick={() => setOpen(false)}>
+              <a key={item.href} href={item.href} lang={home ? 'en' : undefined} aria-current={item.match && active(item.match) ? 'page' : undefined} onClick={() => setOpen(false)}>
                 {item.label}<i className="ri-arrow-right-line" aria-hidden="true" />
               </a>
             ))}
