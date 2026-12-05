@@ -1203,7 +1203,20 @@ export const linksPage = {
     projectsNote: 'The calculator, dashboards and how I built them.',
     socialTitle: 'Around the web',
     contactCta: 'Contact',
-    contactNote: 'Roles, interviews, project questions and feedback.'
+    contactNote: 'Roles, interviews, project questions and feedback.',
+    room: {
+      title: 'The editing room',
+      intro: 'Shine a light around the room to find my videos, notes, and projects.',
+      turnOn: 'Turn on the light',
+      turnOff: 'Turn off the light',
+      aimHint: 'Shine the light on an object or select its marker.',
+      all: 'All links',
+      close: 'Close links',
+      media: 'Videos & socials',
+      work: 'Notes & projects',
+      contact: 'Contact & support',
+      support: 'Support my videos and tools'
+    }
   },
   ja: {
     title: 'SoraJPNZ リンク',
@@ -1218,7 +1231,20 @@ export const linksPage = {
     projectsNote: '計算機・ダッシュボードと制作記録。',
     socialTitle: 'SNS',
     contactCta: 'お問い合わせ',
-    contactNote: '採用・面談、プロジェクトへの質問やご感想。'
+    contactNote: '採用・面談、プロジェクトへの質問やご感想。',
+    room: {
+      title: '夜の編集室',
+      intro: '部屋を照らすとリンクが見つかります。',
+      turnOn: 'ライトを点ける',
+      turnOff: 'ライトを消す',
+      aimHint: '光を当てるか、目印を押してリンクを開きます。',
+      all: 'リンク一覧',
+      close: 'リンク一覧を閉じる',
+      media: '動画・SNS',
+      work: 'ノート・作品',
+      contact: '連絡・応援',
+      support: '動画やツール作りを応援する'
+    }
   }
 } as const;
 
