@@ -4,6 +4,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import type { Locale } from '../../lib/content';
+import { buildSoraWorld } from './LinksSoraWorld';
 
 export type LampCategoryKey = 'videos' | 'tools' | 'notes';
 export type LampSheetCategory = LampCategoryKey | 'all';
@@ -413,13 +414,55 @@ export function createLinksLampEngine(
     return m;
   };
 
-  // ================= SoraJPNZ ロゴ壁画テクスチャ（白背景透過＋暗部補正） =================
+  // ================= SoraJPNZ ロゴ壁画テクスチャ（白背景透過＋暗部補正＋設計図リング） =================
   const logoCv = document.createElement('canvas');
-  logoCv.width = 1024;
-  logoCv.height = 1024;
+  logoCv.width = 1280;
+  logoCv.height = 1280;
   const logoTex = trackTex(new THREE.CanvasTexture(logoCv));
   logoTex.colorSpace = THREE.SRGBColorSpace;
   logoTex.anisotropy = 4;
+
+  function drawBlueprintRings(g: CanvasRenderingContext2D, size: number) {
+    const c = size / 2;
+    g.save();
+    g.translate(c, c);
+    g.strokeStyle = 'rgba(220, 232, 242, 0.55)';
+    g.lineWidth = 1.8;
+    g.beginPath();
+    g.arc(0, 0, c * 0.84, 0, Math.PI * 2);
+    g.stroke();
+
+    g.strokeStyle = 'rgba(220, 232, 242, 0.32)';
+    g.lineWidth = 1.2;
+    g.setLineDash([6, 8]);
+    g.beginPath();
+    g.arc(0, 0, c * 0.91, 0, Math.PI * 2);
+    g.stroke();
+    g.setLineDash([]);
+
+    for (let i = 0; i < 72; i++) {
+      const a = (i / 72) * Math.PI * 2;
+      const major = i % 6 === 0;
+      const r0 = c * 0.84;
+      const r1 = r0 + (major ? 18 : 8);
+      g.strokeStyle = major ? 'rgba(235, 242, 248, 0.65)' : 'rgba(220, 232, 242, 0.28)';
+      g.lineWidth = major ? 2 : 1;
+      g.beginPath();
+      g.moveTo(Math.cos(a) * r0, Math.sin(a) * r0);
+      g.lineTo(Math.cos(a) * r1, Math.sin(a) * r1);
+      g.stroke();
+    }
+    // Crosshair cardinal ticks
+    for (const a of [0, Math.PI / 2, Math.PI, (Math.PI * 3) / 2]) {
+      g.strokeStyle = 'rgba(240, 246, 252, 0.72)';
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(Math.cos(a) * (c * 0.93), Math.sin(a) * (c * 0.93));
+      g.lineTo(Math.cos(a) * (c * 0.985), Math.sin(a) * (c * 0.985));
+      g.stroke();
+    }
+    g.restore();
+  }
 
   function loadLogoArtwork(url: string) {
     const img = new Image();
@@ -458,17 +501,18 @@ export function createLinksLampEngine(
       const bw = maxX - minX + 1;
       const bh = maxY - minY + 1;
       const side = Math.max(bw, bh);
-      const pad = Math.round(side * 0.08);
+      const pad = Math.round(side * 0.24);
+      const S = logoCv.width;
       const dstG = logoCv.getContext('2d');
       if (!dstG) return;
-      dstG.clearRect(0, 0, 1024, 1024);
+      dstG.clearRect(0, 0, S, S);
 
-      const scale = 1024 / (side + pad * 2);
-      const dx = (1024 - bw * scale) * 0.5;
-      const dy = (1024 - bh * scale) * 0.5;
+      const scale = S / (side + pad * 2);
+      const dx = (S - bw * scale) * 0.5;
+      const dy = (S - bh * scale) * 0.5;
       dstG.drawImage(srcCv, minX, minY, bw, bh, dx, dy, bw * scale, bh * scale);
 
-      const imgData = dstG.getImageData(0, 0, 1024, 1024);
+      const imgData = dstG.getImageData(0, 0, S, S);
       const px = imgData.data;
       for (let i = 0; i < px.length; i += 4) {
         const a0 = px[i + 3] / 255;
@@ -480,27 +524,56 @@ export function createLinksLampEngine(
         const g = px[i + 1];
         const b = px[i + 2];
         const minCh = Math.min(r, g, b) / 255;
-        // 白背景を滑らかに透過
         const keyAlpha = clamp((0.965 - minCh) / 0.14, 0, 1);
         const outA = a0 * keyAlpha;
         if (outA < 0.015) {
           px[i + 3] = 0;
           continue;
         }
-        // 黒壁の上で濃紺（橋・シダ）が沈みすぎないよう、本来の色相を保ちつつ発光を少し持ち上げる
         const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-        const darkLift = clamp((0.34 - lum) / 0.34, 0, 1);
-        px[i] = Math.min(255, Math.round(r + darkLift * 34));
-        px[i + 1] = Math.min(255, Math.round(g + darkLift * 68));
-        px[i + 2] = Math.min(255, Math.round(b + darkLift * 116));
+        const darkLift = clamp((0.36 - lum) / 0.36, 0, 1);
+        px[i] = Math.min(255, Math.round(r + darkLift * 38));
+        px[i + 1] = Math.min(255, Math.round(g + darkLift * 76));
+        px[i + 2] = Math.min(255, Math.round(b + darkLift * 126));
         px[i + 3] = Math.round(outA * 255);
       }
       dstG.putImageData(imgData, 0, 0);
+      drawBlueprintRings(dstG, S);
       logoTex.needsUpdate = true;
     };
     img.src = url;
   }
   loadLogoArtwork(options.logoMarkUrl);
+
+  // ================= 左右壁のSoraJPNZオリジナルイラスト壁画テクスチャ =================
+  function loadWallMuralTexture(url: string) {
+    const cv = document.createElement('canvas');
+    cv.width = 1024;
+    cv.height = 1024;
+    const initG = cv.getContext('2d');
+    if (initG) {
+      initG.fillStyle = '#000000';
+      initG.fillRect(0, 0, 1024, 1024);
+    }
+    const tex = trackTex(new THREE.CanvasTexture(cv));
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      if (disposed) return;
+      const g = cv.getContext('2d');
+      if (!g) return;
+      g.fillStyle = '#000000';
+      g.fillRect(0, 0, 1024, 1024);
+      g.drawImage(img, 0, 0, 1024, 1024);
+      tex.needsUpdate = true;
+    };
+    img.src = url;
+    return tex;
+  }
+  const coastalMuralTex = loadWallMuralTexture('/assets/links/mural-coastal.jpg');
+  const dataMuralTex = loadWallMuralTexture('/assets/links/mural-data.jpg');
 
   // ================= 手前ガラスの隠し文字（THANKS FOR VISITING） =================
   const msgCv = document.createElement('canvas');
@@ -766,7 +839,7 @@ export function createLinksLampEngine(
     return t;
   }
 
-  // ================= 部屋の壁シェーダー（奥の壁にSoraJPNZロゴ絵を配置） =================
+  // ================= 部屋の壁シェーダー（奥の壁にSoraJPNZロゴ＋左右壁にNZ海辺＆データ壁画） =================
   const wallFrag = `
 uniform vec3 head;
 uniform vec3 dir;
@@ -780,6 +853,8 @@ uniform sampler2D msg;
 uniform sampler2D sky;
 uniform sampler2D logo;
 uniform float hasLogo;
+uniform sampler2D mural;
+uniform float hasMural;
 varying vec3 wp;
 varying vec2 vuv;
 
@@ -821,18 +896,36 @@ void main(){
   col += on * inb * fall * st.r * tw * 0.9;
 
   vec3 rgb = vec3(col);
+  float lscan = 0.82 + 0.18 * step(fract(wp.y * 64.0), 0.62);
 
   if (hasLogo > 0.5) {
-    vec2 luv = vec2((p.x - 2.5) / 1.92 + 0.5, (p.y - 2.66) / 1.92 + 0.5);
+    vec2 luv = vec2((p.x - 2.5) / 2.45 + 0.5, (p.y - 2.56) / 2.45 + 0.5);
     if (luv.x >= 0.0 && luv.x <= 1.0 && luv.y >= 0.0 && luv.y <= 1.0) {
       vec4 lg = texture2D(logo, luv);
       if (lg.a > 0.01) {
-        float lscan = 0.82 + 0.18 * step(fract(wp.y * 64.0), 0.62);
-        // 暗闇では繊細なモノクロのエンブレム刻印として壁に浮かび、ランプの光が当たると本来の鮮やかな色彩が現れる
-        float etch = (0.095 * vis + 0.36 * sweep) * lg.a * lscan;
+        float etch = (0.145 * vis + 0.42 * sweep) * lg.a * lscan;
         rgb += vec3(etch);
-        float litStrength = on * inb * clamp(fall * 0.92, 0.0, 1.15) * (0.72 + 0.32 * core) * lscan;
-        rgb = mix(rgb, lg.rgb * (0.88 + 0.24 * core) + vec3(minor * 0.08 + ring * 0.45), clamp(lg.a * litStrength, 0.0, 0.94));
+        float litStrength = on * inb * clamp(fall * 0.95, 0.0, 1.18) * (0.75 + 0.32 * core) * lscan;
+        rgb = mix(rgb, lg.rgb * (0.92 + 0.24 * core) + vec3(minor * 0.08 + ring * 0.45), clamp(lg.a * litStrength, 0.0, 0.95));
+      }
+    }
+  }
+
+  if (hasMural > 0.5) {
+    vec2 muv = vec2((p.x - 2.5) / 3.85 + 0.5, (p.y - 2.28) / 3.85 + 0.5);
+    if (muv.x >= 0.0 && muv.x <= 1.0 && muv.y >= 0.0 && muv.y <= 1.0) {
+      vec3 mc = texture2D(mural, muv).rgb;
+      float peak = max(mc.r, max(mc.g, mc.b));
+      float mmask = smoothstep(0.045, 0.16, peak);
+      // 外縁10%を滑らかにフェードさせ境界線を完全に消す
+      vec2 edgeDist = min(muv, 1.0 - muv);
+      mmask *= smoothstep(0.0, 0.08, min(edgeDist.x, edgeDist.y));
+      if (mmask > 0.005) {
+        float mlum = dot(mc, vec3(0.299, 0.587, 0.114));
+        // 暗闇では繊細な銀線の建築壁画としてうっすら見え、光を当てると海色・珊瑚色・青緑の本来の色彩が浮かび上がる
+        rgb += vec3((0.18 * vis + 0.50 * sweep) * mlum * mmask * lscan);
+        float litMural = on * inb * clamp(fall * 0.96, 0.0, 1.2) * (0.76 + 0.34 * core) * lscan;
+        rgb += mc * (1.15 * mmask * litMural);
       }
     }
   }
@@ -841,7 +934,15 @@ void main(){
 }`;
   const wallVert = `varying vec3 wp; varying vec2 vuv; void main(){ vuv = uv; vec4 w = modelMatrix * vec4(position, 1.); wp = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
 
-  const wallMat = (sw: number, sh: number, tone = 1, tex: THREE.Texture = blankTex, sky: THREE.Texture = blankTex, withLogo = false) =>
+  const wallMat = (
+    sw: number,
+    sh: number,
+    tone = 1,
+    tex: THREE.Texture = blankTex,
+    sky: THREE.Texture = blankTex,
+    withLogo = false,
+    muralTex: THREE.Texture | null = null
+  ) =>
     trackMat(
       new THREE.ShaderMaterial({
         uniforms: {
@@ -851,7 +952,9 @@ void main(){
           msg: { value: tex },
           sky: { value: sky },
           logo: { value: withLogo ? logoTex : blankTex },
-          hasLogo: { value: withLogo ? 1 : 0 }
+          hasLogo: { value: withLogo ? 1 : 0 },
+          mural: { value: muralTex ?? blankTex },
+          hasMural: { value: muralTex ? 1 : 0 }
         },
         vertexShader: wallVert,
         fragmentShader: wallFrag,
@@ -890,10 +993,11 @@ void main(){
       m.position.y = H;
     }
   );
-  // 正面（奥）の壁：SoraJPNZのWebロゴ絵を空間壁画として貼り付け
-  addPlane(W, H, wallMat(W, H, 1, blankTex, blankTex, true), (m) => {
+  // 正面（奥）の壁：SoraJPNZのWebロゴ絵＋設計図リング
+  addPlane(W, H, wallMat(W, H, 1, blankTex, blankTex, true, null), (m) => {
     m.position.set(0, H / 2, Z0);
   });
+  // 左の壁：NZの海・灯台・ハーバーブリッジ・シルバーファーン・釣りの線画イラスト壁画
   addPlane(
     D,
     H,
@@ -907,13 +1011,16 @@ void main(){
         [3.2, 4.3],
         [1.6, 1.4],
         [0.08, 2.2]
-      ])
+      ]),
+      false,
+      coastalMuralTex
     ),
     (m) => {
       m.rotation.y = Math.PI / 2;
       m.position.set(X0, H / 2, 0);
     }
   );
+  // 右の壁：日本×NZ地形図・コンパス・データグラフ・フィールドノート・コーヒーの線画イラスト壁画
   addPlane(
     D,
     H,
@@ -927,7 +1034,9 @@ void main(){
         [1.8, 4.3],
         [3.4, 1.4],
         [4.92, 2.2]
-      ])
+      ]),
+      false,
+      dataMuralTex
     ),
     (m) => {
       m.rotation.y = -Math.PI / 2;
@@ -941,7 +1050,7 @@ void main(){
   edges.position.y = H / 2;
   room.add(edges);
 
-  // 部屋の外：無限に続く床グリッド
+  // 部屋の外：無限に続く床グリッド＋緩やかな海面等高線の波紋
   const voidMat = trackMat(
     new THREE.ShaderMaterial({
       transparent: true,
@@ -949,12 +1058,16 @@ void main(){
       extensions: { derivatives: true },
       uniforms: U,
       vertexShader: `varying vec3 wp; void main(){ vec4 w = modelMatrix * vec4(position,1.); wp = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
-      fragmentShader: `varying vec3 wp; uniform float boot;
+      fragmentShader: `varying vec3 wp; uniform float boot; uniform float time;
         float grid(vec2 p, float s){ vec2 q = p / s; vec2 g = abs(fract(q - 0.5) - 0.5) / fwidth(q); return 1. - min(min(g.x, g.y), 1.); }
+        float ringLine(float v){ float g = abs(fract(v - 0.5) - 0.5) / max(fwidth(v), 0.0001); return 1. - min(g, 1.); }
         void main(){
           if (abs(wp.x) < ${(W / 2).toFixed(2)} && abs(wp.z) < ${(D / 2).toFixed(2)}) discard;
           float r = length(wp.xz);
-          float a = grid(wp.xz, 1.) * 0.16 * exp(-r * 0.07) * smoothstep(3., 4., boot) * smoothstep((boot - 3.) * 30., (boot - 3.) * 30. - 4., r);
+          float reveal = smoothstep(3., 4., boot) * smoothstep((boot - 3.) * 30., (boot - 3.) * 30. - 4., r);
+          float swell = sin(wp.x * 0.45 + time * 0.35) * cos(wp.z * 0.38 - time * 0.28) * 0.35;
+          float contour = ringLine(r * 0.38 + swell - time * 0.06) * 0.085;
+          float a = (grid(wp.xz, 1.) * 0.165 + contour) * exp(-r * 0.065) * reveal;
           gl_FragColor = vec4(vec3(1.), a);
         }`
     })
@@ -963,6 +1076,9 @@ void main(){
   voidFloor.rotation.x = -Math.PI / 2;
   voidFloor.position.y = -0.002;
   scene.add(voidFloor);
+
+  // 空間内外のSoraJPNZワールド（外側のNZ×日本3Dパノラマ＋内側の3Dスタジオ小物）
+  const soraWorld = buildSoraWorld(scene, room, { W, D, H }, U, { trackGeo, trackMat, trackTex });
 
   // 手前のガラス
   const glassMat = trackMat(
@@ -2289,6 +2405,7 @@ void main(){
     }
     if (view.state === 'intro' && U.boot.value >= INTRO_END) finishIntro();
     dial.rotation.z += dt * 0.08;
+    soraWorld.update(dt, U.time.value, U.boot.value);
 
     if (view.state === 'room') {
       if (lamp.target === WEL_T) {
