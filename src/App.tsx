@@ -39,9 +39,11 @@ export function App() {
       if (anchor.pathname === window.location.pathname && anchor.hash) return;
       event.preventDefault();
       const nextPath = normalizePath(anchor.pathname);
-      window.history.pushState({}, '', nextPath);
+      window.history.pushState({}, '', nextPath + anchor.search + anchor.hash);
       setPath(nextPath);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!anchor.hash) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     };
 
     window.addEventListener('popstate', handlePop);
