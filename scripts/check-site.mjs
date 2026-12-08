@@ -48,8 +48,9 @@ assert.ok(home.includes("ja: ['about', 'projects', 'videos', 'ielts', 'notes', '
 assert.ok(home.includes("en: ['about', 'projects', 'ielts', 'notes', 'videos', 'contact']"));
 assert.ok(home.includes('useRecentVideos(homeVideoFallback)'), 'Home still supports ongoing updates with a known fallback');
 assert.ok(hero.includes('assets.homeCoastPoster') && hero.includes('fetchPriority="high"'));
-assert.ok(hero.includes('海とデータと、') && hero.includes('ふたりの暮らし。'));
-assert.ok(hero.includes('日々の暮らしの記録と、データを活用したプロジェクトを紹介しています。'));
+assert.match(hero, /<h1 className="hero-title" id="home-heading" lang="en">/);
+assert.ok(hero.includes('<span className="hero-line">Life, measured clearly</span>'));
+assert.ok(hero.includes('<span className="hero-line"><span className="hero-ampersand">&amp;</span> built with care.</span>'));
 assert.ok(phone.includes('calculateNzLifeReality(') && phone.includes('type="range"') && phone.includes('htmlFor='));
 assert.ok(phone.includes("localize(locale, '/tools/nz-life-reality-calculator')") && !/localStorage|sessionStorage|<dialog|fetch\(/.test(phone));
 assert.ok(sections.includes('.slice(0, 3)') && sections.includes('homeVideoFallback'));
@@ -64,6 +65,8 @@ for (const locale of ['ja', 'en']) {
   assert.ok(!html.includes('/assets/homepage1.jpg'), 'Home does not preload a retired hero');
 }
 const content = await readFile('src/lib/content.ts', 'utf8');
+assert.ok(content.includes('NZ生活8年目の実感から、暮らしの判断ツールと日々の記録を置いています。'));
+assert.ok(content.includes('Practical decision tools, data projects, and everyday coastal life with Thea.'));
 assert.ok(content.includes("support: 'https://buymeacoffee.com/sorajpnz'"), 'Only the supplied support URL is used');
 const theaProfile = 'https://www.superprof.co.nz/celta-tefl-certified-spent-years-helping-students-ace-the-ielts-band-score-recent-ielts-take-academic-and.html';
 assert.ok(content.includes(`theaSuperprof: '${theaProfile}'`), 'Thea uses the supplied public profile URL');

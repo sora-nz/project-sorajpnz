@@ -6,19 +6,19 @@
   font-display: swap;
 }
 @font-face {
-  font-family: 'Noto Serif JP V0';
-  src: url('/assets/fonts/noto-serif-jp/v0-hero-semibold.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  unicode-range: U+3001-3002, U+3057, U+3068, U+306E, U+3075, U+3089-308A, U+30BF, U+30C7, U+30FC, U+66AE, U+6D77;
-}
-@font-face {
   font-family: 'Playfair Display Home';
   src: url('/assets/fonts/playfair-display/latin.woff2') format('woff2');
   font-style: normal;
   font-weight: 500 600;
   font-display: swap;
+}
+@font-face {
+  font-family: 'Playfair Display Home';
+  src: url('/assets/fonts/playfair-display/ampersand-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+0026;
 }
 
 .home-redesign {
@@ -161,24 +161,28 @@
 
 .home-redesign .hero-kicker > span:empty { display: none; }
 .home-redesign .hero-title {
+  --hero-display-size: 5.25rem;
   max-width: 100%;
   margin: 0;
   color: var(--ink);
-  font-family: var(--home-serif);
-  font-size: 76px;
+  font-family: 'Playfair Display Home', Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.5rem, var(--hero-display-size), 5.75rem);
   font-weight: 600;
-  line-height: 1.04;
+  line-height: 1.08;
   letter-spacing: 0;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
-.home-redesign[lang='ja'] .hero-title {
-  font-family: 'Noto Serif JP V0', var(--home-serif);
-  font-size: 96px;
-  line-height: 1.06;
-}
 .home-redesign .hero-line { display: block; }
+.home-redesign .hero-ampersand {
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.07em;
+  line-height: 1;
+  font-synthesis: none;
+  margin-inline-end: .045em;
+}
 .home-redesign .hero-description {
   max-width: 45rem;
   margin: 24px 0 0;
@@ -822,11 +826,11 @@
     gap: 27px;
     padding-block: 112px 0;
   }
-  .home-redesign .hero-title { font-size: 65px; }
-  .home-redesign[lang='ja'] .hero-title { font-size: 77px; }
+  .home-redesign .hero-title { --hero-display-size: 4.5rem; }
 }
 
 @media (max-width: 1100px) {
+  .home-redesign .hero-title { --hero-display-size: 4.5rem; }
   .home-redesign .about-copy { padding: 40px; }
   .home-redesign .about-copy .section-title[lang='en'] { font-size: 54px; }
 }
@@ -834,8 +838,7 @@
   .home-redesign { --home-gutter: 27px; }
   .home-redesign .section-spacer { padding-block: 68px; }
   .home-redesign .site-hero { gap: 26px; }
-  .home-redesign .hero-title { font-size: 59px; }
-  .home-redesign[lang='ja'] .hero-title { font-size: 54px; }
+  .home-redesign .hero-title { --hero-display-size: 3.5rem; }
   .home-redesign .section-title { font-size: 47px; }
   .home-redesign[lang='ja'] .section-title { font-size: 39px; }
   .home-redesign .section-watermark { font-size: 119px; }
@@ -843,6 +846,7 @@
   .home-redesign .notes-layout { grid-template-columns: minmax(0, 1fr) minmax(252px, .9fr); gap: 22px; }
 }
 @media (max-width: 720px) {
+  .home-redesign .hero-title { --hero-display-size: 2.875rem; }
   .home-redesign .section-header { align-items: start; flex-direction: column; gap: 12px; }
   .home-redesign { --home-panel-radius: 18px; }
   .home-redesign .notes-layout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
@@ -859,8 +863,7 @@
   .home-redesign .hero-art img,
   .home-redesign .hero-motion { object-position: 49% 56%; }
   .home-redesign .hero-kicker { font-size: 11px; }
-  .home-redesign .hero-title { font-size: 39px; }
-  .home-redesign[lang='ja'] .hero-title { font-size: 44px; }
+  .home-redesign .hero-title { --hero-display-size: 2.375rem; }
   .home-redesign .hero-description { margin-top: 12px; font-size: 15px; }
   .home-redesign .calculator-phone { width: min(100%, 316px); }
   .home-redesign .phone-app { padding: 46px 13px 22px; }
@@ -881,9 +884,19 @@
   .home-redesign .note-meta { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; gap: 4px 12px; }
   .home-redesign .note-title { font-size: 15px; }
 }
+@media (max-width: 430px) {
+  .home-redesign .hero-title { --hero-display-size: 2rem; }
+}
+@media (max-width: 380px) {
+  .home-redesign .hero-title { --hero-display-size: 1.75rem; }
+}
+@media (max-width: 335px) {
+  .home-redesign .hero-title { --hero-display-size: 1.625rem; }
+}
+@media (max-width: 300px) {
+  .home-redesign .hero-title { --hero-display-size: 1.5rem; }
+}
 @media (max-width: 355px) {
-  .home-redesign .hero-title { font-size: 34px; }
-  .home-redesign[lang='ja'] .hero-title { font-size: 32px; }
   .home-redesign[lang='ja'] .section-title { font-size: 31px; }
 }
 

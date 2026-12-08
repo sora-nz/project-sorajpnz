@@ -240,6 +240,8 @@ export const homeIeltsLessons: Record<Locale, HomeLesson> = {
 
 export const homeRedesignCopy = {
   ja: {
+    heroKicker: 'JAPAN × NEW ZEALAND',
+    heroDescription: 'NZ生活8年目の実感から、暮らしの判断ツールと日々の記録を置いています。',
     aboutLabel: 'ふたりについて',
     aboutSora: '日本生まれ、日本育ち。日本の公立高校を卒業したあと、英語が嫌いだった私は、なぜか海外へ留学。気づけばニュージーランドの大学を卒業し、NZ生活も8年目です。',
     aboutThea: 'フィリピンで私と出会い、一緒にニュージーランドへ。私から見ると、英語はネイティブ顔負け。IELTSはOverall 8.5です。',
@@ -269,6 +271,8 @@ export const homeRedesignCopy = {
     supportAction: '活動を応援する'
   },
   en: {
+    heroKicker: 'BETWEEN JAPAN & NEW ZEALAND',
+    heroDescription: 'Practical decision tools, data projects, and everyday coastal life with Thea.',
     aboutLabel: 'A little about us',
     aboutSora: 'I was born and raised in Japan. I hated English, yet somehow ended up studying abroad after graduating from a public high school. I went on to graduate from a university in New Zealand, and I’m now in my eighth year here.',
     aboutThea: 'Thea and I met in the Philippines and moved to New Zealand together. Her English still amazes me. She scored 8.5 overall on the IELTS.',

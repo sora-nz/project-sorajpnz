@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { assets, type Locale } from '../../lib/content';
+import { assets, homeRedesignCopy, type Locale } from '../../lib/content';
 import { HeroCalculatorPreview } from './HeroCalculatorPreview';
 
 const coastVideo = '/assets/home/v0/coast-motion.mp4';
 
 export function HomeHero({ locale }: { locale: Locale }) {
   const ja = locale === 'ja';
+  const copy = homeRedesignCopy[locale];
   const hero = useRef<HTMLElement>(null);
   const art = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -127,17 +128,12 @@ export function HomeHero({ locale }: { locale: Locale }) {
         </svg>
       </div>
       <div className="hero-content" data-reveal>
-        <p className="hero-kicker">{ja ? 'ニュージーランドと日本のあいだで' : 'A life between New Zealand and Japan'}</p>
-        <h1 className="hero-title" id="home-heading">
-          {ja ? (
-            <><span className="hero-line">海とデータと、</span><span className="hero-line">ふたりの暮らし。</span></>
-          ) : (
-            <><span className="hero-line">Life between Japan &amp;</span>{' '}<span className="hero-line">New Zealand, built with data.</span></>
-          )}
+        <p className="hero-kicker" lang="en">{copy.heroKicker}</p>
+        <h1 className="hero-title" id="home-heading" lang="en">
+          <span className="hero-line">Life, measured clearly</span>{' '}
+          <span className="hero-line"><span className="hero-ampersand">&amp;</span> built with care.</span>
         </h1>
-        <p className="hero-description">{ja
-          ? '日々の暮らしの記録と、データを活用したプロジェクトを紹介しています。'
-          : 'Practical calculators, data projects, and days by the sea with Thea.'}</p>
+        <p className="hero-description">{copy.heroDescription}</p>
       </div>
       <HeroCalculatorPreview locale={locale} />
       {available && !failed && <button className="hero-playback" type="button" onClick={togglePlayback}
