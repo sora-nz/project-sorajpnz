@@ -858,6 +858,7 @@ uniform float hasMural;
 varying vec3 wp;
 varying vec2 vuv;
 
+float sq(float x){ return x * x; }
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float grid(vec2 p, float s){ vec2 q = p / s; vec2 g = abs(fract(q - 0.5) - 0.5) / fwidth(q); return 1. - min(min(g.x, g.y), 1.); }
 
@@ -876,12 +877,12 @@ void main(){
   float blink = step(0.965, hash(cell + floor(time * (1.5 + h * 3.) + h * 9.)));
   vec2 f = abs(fract(p / 0.1) - 0.5);
   blink *= step(max(f.x, f.y), 0.36);
-  float band = exp(-pow((fract(p.y * 0.35 - time * 0.12) - 0.5) * 26., 2.));
+  float band = exp(-sq((fract(p.y * 0.35 - time * 0.12) - 0.5) * 26.));
   float ring = smoothstep(0.0035, 0., abs(c - cosB));
 
   float lv = (boot - 2.1) * 3.4;
   float vis = 1. - smoothstep(lv - 0.35, lv, wp.y);
-  float sweep = exp(-pow((wp.y - lv) * 9., 2.)) * (1. - step(4.6, lv));
+  float sweep = exp(-sq((wp.y - lv) * 9.)) * (1. - step(4.6, lv));
 
   float row = floor(wp.y * 64.);
   float jit = (fract(sin(row * 91.7 + floor(time * 9.)) * 4375.85) - 0.5) * 0.004 * step(0.92, fract(sin(row * 12.3 + floor(time * 3.)) * 917.1));
@@ -1056,7 +1057,7 @@ void main(){
       transparent: true,
       depthWrite: false,
       extensions: { derivatives: true },
-      uniforms: U,
+      uniforms: { ...U },
       vertexShader: `varying vec3 wp; void main(){ vec4 w = modelMatrix * vec4(position,1.); wp = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
       fragmentShader: `varying vec3 wp; uniform float boot; uniform float time;
         float grid(vec2 p, float s){ vec2 q = p / s; vec2 g = abs(fract(q - 0.5) - 0.5) / fwidth(q); return 1. - min(min(g.x, g.y), 1.); }
@@ -1152,7 +1153,7 @@ void main(){
         depthWrite: false,
         side: THREE.DoubleSide,
         blending: THREE.AdditiveBlending,
-        uniforms: U,
+        uniforms: { ...U },
         vertexShader: `varying vec3 wp; varying vec3 n; void main(){ vec4 w = modelMatrix * vec4(position,1.); wp = w.xyz; n = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }`,
         fragmentShader: `varying vec3 wp; varying vec3 n; uniform vec3 head; uniform float on;
           void main(){
@@ -1280,12 +1281,17 @@ void main(){
   const SMALL = Math.min(window.innerWidth, window.innerHeight) < 620;
   const ROWS = SMALL ? 12 : 30;
 
+  const displayFontFamily = () =>
+    typeof document.fonts?.check === 'function' && document.fonts.check('800 120px Unbounded')
+      ? 'Unbounded, "Arial Black", sans-serif'
+      : '"Arial Black", system-ui, sans-serif';
+
   function sliceText(text: string, capH: number): SlicedWordData {
     const fs = 220;
     const c = document.createElement('canvas');
     const g = c.getContext('2d');
     if (!g) return { segs: [{ x: 0, y: 0, w: capH * 2, row: 0 }], w: capH * 2, h: capH, th: capH * 0.5 };
-    const font = `800 ${fs}px Unbounded, "Arial Black", sans-serif`;
+    const font = `800 ${fs}px ${displayFontFamily()}`;
     g.font = font;
     c.width = Math.ceil(g.measureText(text).width) + 60;
     c.height = Math.round(fs * 1.5);
@@ -2051,7 +2057,7 @@ void main(){
     const g = c.getContext('2d');
     const out = new Float32Array(n * 3);
     if (!g) return out;
-    const font = `800 ${fs}px Unbounded, "Arial Black", sans-serif`;
+    const font = `800 ${fs}px ${displayFontFamily()}`;
     g.font = font;
     c.width = Math.ceil(g.measureText(LOGO).width) + 48;
     c.height = Math.round(fs * 1.4);
@@ -2176,6 +2182,7 @@ void main(){
       blending: THREE.AdditiveBlending,
       uniforms: { boot: U.boot, px: { value: 34 * DPR }, rt: { value: 0 } },
       vertexShader: `attribute vec4 prm; attribute vec3 lg; uniform float boot; uniform float px; uniform float rt; varying float b;
+        float sq(float x){ return x * x; }
         void main(){
           float t = boot, dl = prm.w;
           float u = fract(prm.y * 0.2273) * 2. - 1.;
@@ -2199,9 +2206,9 @@ void main(){
           k = k * k * (3. - 2. * k);
           vec3 p = mix(tor, position, k) + vec3(cos(ang * 2.), 0., sin(ang * 2.)) * 0.25 * k * (1. - k) * 4.;
           float bt = (0.08 + 0.12 * fract(prm.x * 7.13)) * (0.35 + 0.65 * smoothstep(-1.2, 1.2, sp.z));
-          float bl = 0.2 * k0 + 0.45 * exp(-pow((t - ${(LOGO_T + 0.9).toFixed(1)} - r1 * 0.35) * 8., 2.));
+          float bl = 0.2 * k0 + 0.45 * exp(-sq((t - ${(LOGO_T + 0.9).toFixed(1)} - r1 * 0.35) * 8.));
           b = mix(bl, bt, k1);
-          b += 1.4 * exp(-pow((t - dl - 1.0) * 7., 2.));
+          b += 1.4 * exp(-sq((t - dl - 1.0) * 7.));
           b *= 1. - smoothstep(dl + 1.15, dl + 1.9, t);
           vec4 mv = modelViewMatrix * vec4(p, 1.);
           gl_PointSize = px * (0.5 + prm.z * 0.6) * mix(0.42, 0.6, k1) / -mv.z;
@@ -2687,34 +2694,45 @@ void main(){
   bootLook();
 
   let rafId = 0;
-  let last = performance.now();
+  let last = -1;
   function frame(now: number) {
     if (disposed) return;
-    const dt = Math.min(0.05, (now - last) / 1000);
-    last = now;
-    update(dt);
-    render(dt);
     rafId = window.requestAnimationFrame(frame);
+    if (last < 0) last = now;
+    const dt = clamp((now - last) / 1000, 0, 0.05);
+    last = now;
+    try {
+      update(dt);
+      render(dt);
+    } catch (err) {
+      console.error('[LinksLampEngine]', err);
+    }
   }
   rafId = window.requestAnimationFrame(frame);
 
-  // Webフォント読込後に走査線文字と粒子ロゴを生成
-  const fontReady =
+  // Webフォント読込後に走査線文字と粒子ロゴを生成（読込失敗・ブロッカー環境でも必ず900ms以内に起動）
+  const safeFontLoad =
     typeof document.fonts?.load === 'function'
-      ? Promise.race([
-          Promise.all([document.fonts.load('800 220px Unbounded'), document.fonts.load('500 72px Unbounded')]),
-          new Promise((resolve) => window.setTimeout(resolve, 1800))
-        ])
-      : Promise.resolve();
+      ? Promise.all([
+          document.fonts.load('800 220px Unbounded').catch(() => null),
+          document.fonts.load('500 72px Unbounded').catch(() => null)
+        ]).catch(() => null)
+      : Promise.resolve(null);
+
+  const fontReady = Promise.race([
+    safeFontLoad,
+    new Promise((resolve) => window.setTimeout(resolve, 900))
+  ]);
 
   let gateGoneTimer: number | null = null;
-  void fontReady.then(() => {
-    if (disposed) return;
+  const bootSceneOnce = () => {
+    if (disposed || started) return;
     drawMsg();
     buildWords();
     startIntro();
     started = true;
-  });
+  };
+  void fontReady.then(bootSceneOnce, bootSceneOnce);
 
   function enterFromGate() {
     if (entered || disposed) return;

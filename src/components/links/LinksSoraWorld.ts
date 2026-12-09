@@ -41,7 +41,7 @@ export function buildSoraWorld(
   // =========================================================================
   const propSolidMat = trackMat(
     new THREE.ShaderMaterial({
-      uniforms: U,
+      uniforms: { ...U },
       polygonOffset: true,
       polygonOffsetFactor: 2,
       polygonOffsetUnits: 2,
@@ -83,7 +83,7 @@ export function buildSoraWorld(
     new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
-      uniforms: U,
+      uniforms: { ...U },
       vertexShader: `
         varying vec3 wp;
         void main() {
@@ -99,11 +99,12 @@ export function buildSoraWorld(
         uniform float boot;
         uniform float on;
         varying vec3 wp;
+        float sq(float x) { return x * x; }
         void main() {
           float lv = (boot - 2.05) * 3.4;
           float vis = 1.0 - smoothstep(lv - 0.25, lv, wp.y);
           if (vis <= 0.01) discard;
-          float sweep = exp(-pow((wp.y - lv) * 9.0, 2.0)) * (1.0 - step(4.6, lv));
+          float sweep = exp(-sq((wp.y - lv) * 9.0)) * (1.0 - step(4.6, lv));
           vec3 v = wp - head;
           float d = length(v);
           float c = dot(v / max(d, 0.001), dir);
@@ -725,9 +726,7 @@ export function buildSoraWorld(
   exterior.add(orbitRing);
 
   // --- (E) Southern Cross (Crux) & Matariki Sky Constellations above the room ---
-  {
-    // Southern Cross (left-upper sky) & Matariki cluster (right-upper sky)
-    const crux: Vec3[] = [
+  const crux: Vec3[] = [
       [-4.2, 6.15, -7.5], // Acrux (bottom)
       [-4.05, 7.15, -7.6], // Gacrux (top)
       [-4.62, 6.72, -7.5], // Mimosa (left)
@@ -768,28 +767,29 @@ export function buildSoraWorld(
         color: '#ffffff',
         size: 0.11,
         transparent: true,
-        opacity: 0.75,
+        opacity: 0,
         blending: THREE.AdditiveBlending,
         depthWrite: false
       })
     );
     exterior.add(new THREE.Points(starGeo, starMat));
-  }
 
   const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   return {
     update: (dt: number, time: number, boot: number) => {
+      const safeDt = Math.max(0, dt);
       const vis = THREE.MathUtils.smoothstep(boot, 3.1, 4.3);
       orbitRingMat.opacity = 0.34 * vis;
+      starMat.opacity = 0.75 * vis;
       if (!reduceMotion) {
-        orbitRing.rotation.z -= dt * 0.025;
+        orbitRing.rotation.z -= safeDt * 0.025;
       }
 
-      // AKL -> TYO traveling signal pulse
-      const u = reduceMotion ? 0.5 : (time * 0.11) % 1;
-      const idx = Math.min(ARC_N - 1, Math.floor(u * ARC_N));
-      const frac = u * ARC_N - idx;
+      // AKL -> TYO traveling signal pulse (safe modulo for any negative or positive time)
+      const u = reduceMotion ? 0.5 : (((time * 0.11) % 1) + 1) % 1;
+      const idx = Math.max(0, Math.min(ARC_N - 1, Math.floor(u * ARC_N)));
+      const frac = Math.max(0, Math.min(1, u * ARC_N - idx));
       packet.position.copy(arcPts[idx]).lerp(arcPts[idx + 1], frac);
       packetMat.opacity = vis * Math.sin(u * Math.PI) * 0.85;
 
