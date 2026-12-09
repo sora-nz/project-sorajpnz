@@ -76,6 +76,41 @@
   status = 301
 
 [[redirects]]
+  from = "/links"
+  to = "/en/links"
+  status = 301
+
+[[redirects]]
+  from = "/room"
+  to = "/en/links"
+  status = 301
+
+[[redirects]]
+  from = "/en/room"
+  to = "/en/links"
+  status = 301
+
+[[redirects]]
+  from = "/ja/room"
+  to = "/ja/links"
+  status = 301
+
+[[redirects]]
+  from = "/explore"
+  to = "/en/links"
+  status = 301
+
+[[redirects]]
+  from = "/en/explore"
+  to = "/en/links"
+  status = 301
+
+[[redirects]]
+  from = "/ja/explore"
+  to = "/ja/links"
+  status = 301
+
+[[redirects]]
   from = "/en/tools/nz-life-reality-calculator"
   to = "/en/tools/nz-life-reality-calculator/index.html"
   status = 200

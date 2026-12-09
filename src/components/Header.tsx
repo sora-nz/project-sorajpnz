@@ -34,6 +34,8 @@ export function Header({ locale, path, languageSwitchHref, showContact = true }:
   const languageChoices = ['ja', 'en'] as const;
   const languages = locale === 'ja' ? '表示言語' : 'Site language';
   const contactHref = localize(locale, '/contact');
+  const roomHref = localize(locale, '/links');
+  const roomLabel = locale === 'ja' ? '夜の3D空間を開く' : 'Enter 3D Lamp Room';
   const menuLabel = open
     ? locale === 'ja'
       ? 'メニューを閉じる'
@@ -82,6 +84,12 @@ export function Header({ locale, path, languageSwitchHref, showContact = true }:
           </nav>
 
           <div className="masthead-actions">
+            {home && (
+              <a className="masthead-room-switch" href={roomHref} aria-label={roomLabel} title={roomLabel}>
+                <i className="ri-flashlight-line" aria-hidden="true" />
+                <span lang="en">3D Room</span>
+              </a>
+            )}
             <nav className="masthead-language-switch" aria-label={languages}>
               {languageChoices.map((choice) => (
                 <a key={choice} href={choice === locale ? path : alternateLocaleHref} hrefLang={choice}
@@ -108,6 +116,12 @@ export function Header({ locale, path, languageSwitchHref, showContact = true }:
                 {item.label}<i className="ri-arrow-right-line" aria-hidden="true" />
               </a>
             ))}
+            {home && (
+              <a className="masthead-mobile-room" href={roomHref} onClick={() => setOpen(false)}>
+                <span><i className="ri-flashlight-line" aria-hidden="true" />{locale === 'ja' ? '夜の3D空間で探す' : 'Enter 3D Lamp Room'}</span>
+                <i className="ri-arrow-right-line" aria-hidden="true" />
+              </a>
+            )}
             {showContact && <a className="masthead-mobile-contact" href={contactHref} aria-current={base === '/contact' ? 'page' : undefined} onClick={() => setOpen(false)}>{t.contact}<i className="ri-arrow-right-up-line" aria-hidden="true" /></a>}
             <SocialLinks placement="header" />
           </nav>

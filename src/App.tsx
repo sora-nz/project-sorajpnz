@@ -18,8 +18,9 @@ import { getLocale, routeKey } from './lib/routes';
 
 function normalizePath(pathname: string) {
   if (pathname === '/') return '/en';
-  if (!pathname.startsWith('/en') && !pathname.startsWith('/ja')) return `/en${pathname}`;
-  return pathname.replace(/\/$/, '') || '/en';
+  const trimmed = pathname.replace(/\/$/, '') || '/en';
+  const withLocale = !trimmed.startsWith('/en') && !trimmed.startsWith('/ja') ? `/en${trimmed}` : trimmed;
+  return withLocale.replace(/^\/(en|ja)\/(room|explore)$/, '/$1/links');
 }
 
 export function App() {

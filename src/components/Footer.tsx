@@ -69,6 +69,11 @@ export function Footer({ locale, showScene = false }: FooterProps) {
         <div>
           <h2>{t.connect}</h2>
           <SocialLinks placement="footer" />
+          <a className="editorial-footer-room-link" href={localize(locale, '/links')}>
+            <i className="ri-flashlight-line" aria-hidden="true" />
+            <span>{locale === 'ja' ? '夜の3D空間（Links）を覗く' : 'Explore the 3D Lamp Room'}</span>
+            <i className="ri-arrow-right-line" aria-hidden="true" />
+          </a>
         </div>
       </div>
       <div className="editorial-footer-inner editorial-footer-end">
