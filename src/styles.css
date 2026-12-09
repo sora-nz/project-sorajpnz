@@ -5250,6 +5250,14 @@ img {
   overflow: hidden;
   background: var(--forest);
 }
+.editorial-footer .footer-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(18, 28, 26, 0.05) 38%, rgba(7, 58, 50, 0.38) 100%);
+  pointer-events: none;
+}
 .editorial-footer .footer-scene img {
   position: absolute;
   z-index: -1;

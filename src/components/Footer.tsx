@@ -29,7 +29,7 @@ export function Footer({ locale, showScene = false }: FooterProps) {
     <footer className="site-footer editorial-footer">
       {showScene && (
         <div className="footer-scene" aria-hidden="true">
-          <img src="/assets/home/v0/coast-poster.webp" alt="" width="1920" height="1084" loading="lazy" decoding="async" />
+          <img src={assets.homeCoastPoster} alt="" width="1920" height="1080" loading="lazy" decoding="async" />
           <svg viewBox="0 0 1000 150" focusable="false" className="footer-scene-wordmark">
             <text x="500" y="142" textAnchor="middle" textLength="970" lengthAdjust="spacingAndGlyphs">SORAJPNZ</text>
           </svg>

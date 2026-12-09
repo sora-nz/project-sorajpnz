@@ -9,7 +9,7 @@ export const assets = {
   projectsBg: '/assets/homepage2.jpg',
   profileBg: '/assets/homepage3.jpg',
   aucklandHarbour: '/assets/home/auckland-harbour-view.jpg',
-  homeCoastPoster: '/assets/home/v0/coast-poster.webp',
+  homeCoastPoster: '/assets/home/v0/coast-real-poster.avif',
   homeAboutPhoto: '/assets/home/v0/sora-and-thea.webp',
   homeTheaPortrait: '/assets/home/v0/thea-ielts-portrait.webp',
   editorialLogoMark: '/assets/home/v0/sorajpnz-mark.png',

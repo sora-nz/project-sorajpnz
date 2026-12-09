@@ -61,7 +61,7 @@ const videoNote = await readFile('src/pages/VideoFieldNote.tsx', 'utf8');
 assert.ok(videoNote.includes('surfcastingVideo') && !videoNote.includes('latestVideo'), 'The companion stays pinned to its original video');
 for (const locale of ['ja', 'en']) {
   const html = await readFile(`out/${locale}/index.html`, 'utf8');
-  assert.ok(html.includes('rel="preload" as="image" href="/assets/home/v0/coast-poster.webp"'), 'Home preloads its actual hero');
+  assert.ok(html.includes('rel="preload" as="image" href="/assets/home/v0/coast-real-poster.avif"'), 'Home preloads its actual hero');
   assert.ok(!html.includes('/assets/homepage1.jpg'), 'Home does not preload a retired hero');
 }
 const content = await readFile('src/lib/content.ts', 'utf8');

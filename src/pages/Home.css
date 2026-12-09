@@ -108,7 +108,9 @@
 .home-redesign .hero-wash {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(247, 244, 238, .28), rgba(247, 244, 238, .2) 48%, rgba(247, 244, 238, .02) 73%, rgba(26, 36, 33, .16));
+  background:
+    radial-gradient(ellipse 72% 42% at 50% 22%, rgba(247, 244, 238, .46), rgba(247, 244, 238, 0) 74%),
+    linear-gradient(180deg, rgba(247, 244, 238, .85) 0%, rgba(247, 244, 238, .73) 26%, rgba(247, 244, 238, .40) 45%, rgba(247, 244, 238, .05) 64%, rgba(18, 28, 26, .28) 100%);
 }
 
 .home-redesign .hero-watermark {

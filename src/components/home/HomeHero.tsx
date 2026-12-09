@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { assets, homeRedesignCopy, type Locale } from '../../lib/content';
 import { HeroCalculatorPreview } from './HeroCalculatorPreview';
 
-const coastVideo = '/assets/home/v0/coast-motion.mp4';
+const coastVideo = '/assets/home/v0/coast-real-motion.mp4';
 
 export function HomeHero({ locale }: { locale: Locale }) {
   const ja = locale === 'ja';
@@ -118,7 +118,7 @@ export function HomeHero({ locale }: { locale: Locale }) {
   return (
     <section className="site-hero" id="hero" aria-labelledby="home-heading" ref={hero}>
       <div className="hero-art" ref={art} aria-hidden="true">
-        <img src={assets.homeCoastPoster} width={1920} height={1084} fetchPriority="high" decoding="async" alt="" />
+        <img src={assets.homeCoastPoster} width={1920} height={1080} fetchPriority="high" decoding="async" alt="" />
         <video className="hero-motion" ref={video} data-playing={playing} muted loop playsInline preload="none"
           onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
           onEmptied={() => setPlaying(false)} onError={() => { setFailed(true); setPlaying(false); }} />
